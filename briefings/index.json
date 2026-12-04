@@ -1,7 +1,16 @@
 {
   "title": "Morning Briefing",
-  "updated": "2026-12-03T13:15:47Z",
+  "updated": "2026-12-04T19:40:48Z",
   "briefings": [
+    {
+      "date": "2026-12-04",
+      "file": "briefings/2026-12-04.html",
+      "weekday": "Friday",
+      "label": "December 4, 2026",
+      "stories": 30,
+      "flagged": 6,
+      "note": "30 stories across 15 sources. No active US-region cloud incidents. 6 flagged on your radar, touching Active exploits; Banking/financial-sector regulation or compliance; Healthcare IT."
+    },
     {
       "date": "2026-12-03",
       "file": "briefings/2026-12-03.html",
