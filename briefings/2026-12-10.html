@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Briefing &middot; December 10, 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#0B0B0F; --surface:#13131A; --surface-2:#1C1C26;
+  --text:#EDEAE2; --text-muted:#8B8A84;
+  --cyan:#00B4D8; --orange:#E8823A; --red:#F87171; --purple:#A78BFA;
+  --pink:#F472B6; --green:#4ADE80; --blue:#60A5FA;
+}
+*{box-sizing:border-box;}
+body{
+  background:var(--bg); color:var(--text); margin:0; padding:0 20px 40px;
+  font-family:'Inter',sans-serif;
+}
+.masthead{ text-align:center; padding-top:56px; }
+h1.title{
+  font-family:'Fraunces',serif; font-size:80px; font-weight:600;
+  letter-spacing:-2px; margin:0; color:var(--text);
+}
+.tagline{
+  font-family:'Inter',sans-serif; font-size:15px; text-transform:uppercase;
+  letter-spacing:3px; color:var(--text-muted); margin-top:14px;
+}
+hr.rule{ border:none; border-top:1px solid var(--surface-2); max-width:860px; margin:32px auto; }
+
+.legend{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:24px;
+  background:var(--surface); padding:12px 32px; border-radius:40px;
+  max-width:920px; margin:0 auto 0; width:fit-content;
+}
+.legend-item{ display:flex; align-items:center; gap:8px; font-size:12px; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted); }
+.dot{ width:10px; height:10px; border-radius:50%; display:inline-block; }
+
+.editors-note{
+  font-family:'Fraunces',serif; font-style:italic; font-size:24px;
+  max-width:700px; margin:48px auto; text-align:center; color:var(--text);
+  line-height:1.5;
+}
+
+.container{ max-width:860px; margin:0 auto; }
+
+.card{
+  background:var(--surface); border-left:3px solid var(--source-color, var(--cyan));
+  padding:28px 32px; border-radius:8px; margin-bottom:16px;
+  transition:filter 0.15s ease;
+}
+.card:hover{ filter:brightness(1.08); }
+.card:hover .card-headline{ filter:none; }
+
+.chips{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+.chip{
+  font-family:'Inter',sans-serif; font-size:10px; text-transform:uppercase;
+  letter-spacing:0.5px; font-weight:700; padding:5px 12px; border-radius:20px;
+  color:#0B0B0F; background:var(--source-color, var(--cyan)); display:inline-block;
+}
+.chip.radar{ background:var(--orange); color:#0B0B0F; }
+.chip.health{ background:#F87171; color:#0B0B0F; }
+
+.card-headline{
+  font-family:'Fraunces',serif; font-size:32px; font-weight:500;
+  margin:0 0 10px; color:var(--text); line-height:1.15;
+}
+.card-meta{ font-size:12px; color:var(--text-muted); margin-bottom:14px; }
+.card-meta a{ color:var(--text-muted); }
+.card-summary{ font-size:17px; line-height:1.7; color:var(--text); margin:0; }
+
+.cloud-subhead{
+  font-family:'Inter',sans-serif; font-size:12px; text-transform:uppercase;
+  letter-spacing:1.5px; color:var(--text-muted); margin:40px 0 12px;
+}
+.status-ok{
+  font-size:14px; color:var(--text-muted); padding:18px 32px;
+  background:var(--surface); border-radius:8px; margin-bottom:16px;
+}
+
+.skip-title{ font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin:48px 0 12px; }
+.skip-list{ list-style:none; padding:0; margin:0; }
+.skip-list li{ font-size:14px; color:var(--text-muted); margin-bottom:8px; }
+.skip-list a{ color:var(--text-muted); text-decoration:underline; }
+
+.footer{
+  text-align:center; font-size:11px; color:var(--text-muted);
+  padding-top:48px; max-width:860px; margin:0 auto;
+}
+
+</style>
+<style>
+html,body{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y;}
+h1{font-size:clamp(32px,11vw,80px)!important;word-break:break-word;}
+*{max-width:100vw;}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <h1 class="title">MORNING BRIEFING</h1>
+  <div class="tagline">Your daily intelligence feed · Thursday, December 10, 2026</div>
+</div>
+<hr class="rule">
+
+<div class="legend">
+  <div class="legend-item"><span class="dot" style="background:#4ADE80"></span>AWS Status</div>
+  <div class="legend-item"><span class="dot" style="background:#60A5FA"></span>Azure Status</div>
+  <div class="legend-item"><span class="dot" style="background:#FBBF24"></span>CISA KEV</div>
+  <div class="legend-item"><span class="dot" style="background:#2DD4BF"></span>Fortinet</div>
+  <div class="legend-item"><span class="dot" style="background:#E8823A"></span>BleepingComputer</div>
+  <div class="legend-item"><span class="dot" style="background:#A78BFA"></span>Dark Reading</div>
+  <div class="legend-item"><span class="dot" style="background:#A3E635"></span>SANS ISC</div>
+  <div class="legend-item"><span class="dot" style="background:#F87171"></span>The Register</div>
+  <div class="legend-item"><span class="dot" style="background:#00B4D8"></span>Hacker News</div>
+  <div class="legend-item"><span class="dot" style="background:#4ADE80"></span>AWS</div>
+  <div class="legend-item"><span class="dot" style="background:#60A5FA"></span>Azure</div>
+  <div class="legend-item"><span class="dot" style="background:#818CF8"></span>MSRC</div>
+  <div class="legend-item"><span class="dot" style="background:#F472B6"></span>HIPAA Journal</div>
+  <div class="legend-item"><span class="dot" style="background:#CA8A04"></span>Banking IT</div>
+  <div class="legend-item"><span class="dot" style="background:#38BDF8"></span>Puerto Rico</div>
+</div>
+
+<p class="editors-note">30 stories across 15 sources. No active US-region cloud incidents. 9 flagged on your radar, touching Hyper-V; Active exploits; Banking/financial-sector regulation or compliance; Puerto Rico infrastructure or government tech; Healthcare IT.</p>
+
+<div class="container">
+
+  <div class="card" style="--source-color:#E8823A">
+    <div class="chips"><span class="chip" style="--source-color:#E8823A">BleepingComputer</span></div>
+    <h2 class="card-headline">HashiCorp confirms Terraform cloud breach, suspends services</h2>
+    <div class="card-meta">Wed, 09 Dec 2026 18:05:10 -0500 · <a href="https://www.bleepingcomputer.com/news/security/hashicorp-confirms-terraform-cloud-breach-suspends-services/">→ Read more</a></div>
+    <p class="card-summary">IBM subsidiary HashiCorp has suspended its HCP Terraform cloud services after discovering that attackers gained unauthorized access to the environment, as the company continues to investigate a security breach disclosed earlier this week. [...]</p>
+  </div>
+
+  <div class="card" style="--source-color:#E8823A">
+    <div class="chips"><span class="chip" style="--source-color:#E8823A">BleepingComputer</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">Bare metal host Latitude.sh breach led to customer server hacks</h2>
+    <div class="card-meta">Wed, 09 Dec 2026 15:57:15 -0500 · <a href="https://www.bleepingcomputer.com/news/security/bare-metal-host-latitudesh-breach-led-to-customer-server-hacks/">→ Read more</a></div>
+    <p class="card-summary">Cloud infrastructure provider Latitude.sh was hit by a cyberattack that caused service disruption to the management platform and virtual machines. [...]</p>
+  </div>
+
+  <div class="card" style="--source-color:#E8823A">
+    <div class="chips"><span class="chip" style="--source-color:#E8823A">BleepingComputer</span></div>
+    <h2 class="card-headline">ClickFix attacks install OpenCode AI agent to steal victim’s data</h2>
+    <div class="card-meta">Wed, 09 Dec 2026 15:11:08 -0500 · <a href="https://www.bleepingcomputer.com/news/security/clickfix-attacks-install-opencode-ai-agent-to-steal-victims-data/">→ Read more</a></div>
+    <p class="card-summary">A ClickFix campaign targeting cryptocurrency users abuses the legitimate OpenCode app to deliver malicious instructions to AI agents through scripts installed on compromised Windows systems. [...]</p>
+  </div>
+
+  <div class="card" style="--source-color:#E8823A">
+    <div class="chips"><span class="chip" style="--source-color:#E8823A">BleepingComputer</span></div>
+    <h2 class="card-headline">Windows IIS2Bleed flaw lets hackers steal ASP.NET keys, gain RCE</h2>
+    <div class="card-meta">Wed, 09 Dec 2026 10:52:58 -0500 · <a href="https://www.bleepingcomputer.com/news/security/windows-iis2bleed-flaw-lets-hackers-steal-aspnet-keys-gain-rce/">→ Read more</a></div>
+    <p class="card-summary">A new vulnerability dubbed IIS2Bleed (CVE-2026-145705) in Microsoft Windows allows unauthenticated remote attackers to read server memory and steal sensitive data, potentially leading to remote code execution (RCE) under certain IIS/ASP.NET configurations. [...]</p>
+  </div>
+
+  <div class="card" style="--source-color:#A3E635">
+    <div class="chips"><span class="chip" style="--source-color:#A3E635">SANS ISC</span></div>
+    <h2 class="card-headline">NemesIIS - patch your Microsoft IIS servers immediately, (Wed, Dec 9th)</h2>
+    <div class="card-meta">Wed, 09 Dec 2026 18:20:17 GMT · <a href="https://isc.sans.edu/diary/rss/33592">→ Read more</a></div>
+    <p class="card-summary">EDIT: since the full RCE exploit is out, and this can be easily made wormable, we are raising Infocon to YELLOW.</p>
+  </div>
+
+  <div class="card" style="--source-color:#FBBF24">
+    <div class="chips"><span class="chip" style="--source-color:#FBBF24">CISA KEV</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">CVE-2026-23871: Meta Platforms WhatsApp Improper Input Validation Vulnerability</h2>
+    <div class="card-meta">2026-12-09 · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-23871">→ Read more</a></div>
+    <p class="card-summary">Meta Platforms WhatsApp contains an improper input validation that could have caused a target's device to reveal its IP information to an attacker if an attacker sent media from an attacker-controlled URL when a crafted Click to WhatsApp ad-reply message was rendered and displayed in a message thread. (Vendor: Meta Pl…</p>
+  </div>
+
+  <div class="card" style="--source-color:#FBBF24">
+    <div class="chips"><span class="chip" style="--source-color:#FBBF24">CISA KEV</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">CVE-2026-52910: Linux Kernel BPF Reuseport Race Condition Vulnerability</h2>
+    <div class="card-meta">2026-12-09 · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-52910">→ Read more</a></div>
+    <p class="card-summary">Linux Kernel contains a race condition in the BPF reuseport mechanism due to improper synchronization when a cBPF program is detached while existing readers may still access it. This condition can result in use-after-free and memory corruption. An attacker with local access may exploit the vulnerability to escalate pr…</p>
+  </div>
+
+  <div class="card" style="--source-color:#FBBF24">
+    <div class="chips"><span class="chip" style="--source-color:#FBBF24">CISA KEV</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">CVE-2026-142748: Microsoft .NET Framework Code Injection Vulnerability</h2>
+    <div class="card-meta">2026-12-09 · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-142748">→ Read more</a></div>
+    <p class="card-summary">Microsoft .NET Framework contains a code injection vulnerability in the ASP.NET dynamic compilation pipeline that allows an unauthenticated attacker to execute arbitrary code via a specially crafted HTTP request path processed by an affected application. (Vendor: Microsoft; added to CISA KEV 2026-12-09).</p>
+  </div>
+
+  <div class="card" style="--source-color:#00B4D8">
+    <div class="chips"><span class="chip" style="--source-color:#00B4D8">Hacker News</span></div>
+    <h2 class="card-headline">Why are we taking AI executives seriously?</h2>
+    <div class="card-meta">727 pts · 690 comments · <a href="https://news.ycombinator.com/item?id=50822944">HN discussion</a> · <a href="https://news.ycombinator.com/item?id=50822944">→ Read more</a></div>
+    <p class="card-summary">—</p>
+  </div>
+
+  <div class="card" style="--source-color:#00B4D8">
+    <div class="chips"><span class="chip" style="--source-color:#00B4D8">Hacker News</span></div>
+    <h2 class="card-headline">The internet needs new locks. Don't let NSA pick them</h2>
+    <div class="card-meta">713 pts · 250 comments · <a href="https://news.ycombinator.com/item?id=50826306">HN discussion</a> · <a href="https://soghoian.net/blog/internet-needs-new-locks/">→ Read more</a></div>
+    <p class="card-summary">—</p>
+  </div>
+
+  <div class="card" style="--source-color:#00B4D8">
+    <div class="chips"><span class="chip" style="--source-color:#00B4D8">Hacker News</span></div>
+    <h2 class="card-headline">Dario Amodei approved torrenting 5M books from LibGen, lawsuit filings say</h2>
+    <div class="card-meta">611 pts · 291 comments · <a href="https://news.ycombinator.com/item?id=50826766">HN discussion</a> · <a href="https://twitter.com/i/trending/2130681329087906197">→ Read more</a></div>
+    <p class="card-summary">—</p>
+  </div>
+
+  <div class="card" style="--source-color:#A78BFA">
+    <div class="chips"><span class="chip" style="--source-color:#A78BFA">Dark Reading</span></div>
+    <h2 class="card-headline">Critical Microsoft 'NemesIIS' Flaw Under Active Exploitation</h2>
+    <div class="card-meta">Wed, 09 Dec 2026 22:52:05 GMT · <a href="https://www.darkreading.com/vulnerabilities-threats/critical-microsoft-nemesiis-flaw-active-exploitation">→ Read more</a></div>
+    <p class="card-summary">CVE-2026-142748, a remote code execution flaw affecting Microsoft's Internet Information Services (IIS), could have a broad reach across the tech ecosystem.</p>
+  </div>
+
+  <div class="card" style="--source-color:#A78BFA">
+    <div class="chips"><span class="chip" style="--source-color:#A78BFA">Dark Reading</span></div>
+    <h2 class="card-headline">Fortra Confirms Cobalt Strike Disruption Was a Cyberattack</h2>
+    <div class="card-meta">Wed, 09 Dec 2026 21:14:07 GMT · <a href="https://www.darkreading.com/cyberattacks-data-breaches/fortra-confirms-cobalt-strike-disruption-cyberattack">→ Read more</a></div>
+    <p class="card-summary">The company said an unspecified incident where it revoked all Cobalt Strike licenses and took its download server offline was a cyberattack with an AI-assisted component.</p>
+  </div>
+
+  <div class="card" style="--source-color:#A78BFA">
+    <div class="chips"><span class="chip" style="--source-color:#A78BFA">Dark Reading</span></div>
+    <h2 class="card-headline">'Dolos' AI Attack Hides Malicious Instructions Inside Images</h2>
+    <div class="card-meta">Wed, 09 Dec 2026 16:58:35 GMT · <a href="https://www.darkreading.com/cyberattacks-data-breaches/dolos-ai-attack-malicious-instructions-images">→ Read more</a></div>
+    <p class="card-summary">The steganographic threat vector represents the next, obfuscated phase of prompt-injection-style attacks that can derail AI agents.</p>
+  </div>
+
+  <div class="card" style="--source-color:#CA8A04">
+    <div class="chips"><span class="chip" style="--source-color:#CA8A04">Banking IT</span></div>
+    <h2 class="card-headline">JPMorgan creates AI lab to develop foundation models for financial markets</h2>
+    <div class="card-meta">Thu, 10 Dec 2026 00:01:00 GMT · <a href="https://www.finextra.com/newsarticle/48880/jpmorgan-creates-ai-lab-to-develop-foundation-models-for-financial-markets?utm_medium=rssfinextra&amp;utm_source=finextrafeed">→ Read more</a></div>
+    <p class="card-summary">JPMorgan Chase is setting up an AI Market Lab that will build foundation models designed to find predictive patterns across asset classes.</p>
+  </div>
+
+  <div class="card" style="--source-color:#CA8A04">
+    <div class="chips"><span class="chip" style="--source-color:#CA8A04">Banking IT</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">Karta raises $50m to bring US credit cards to affluent foreigners</h2>
+    <div class="card-meta">Thu, 10 Dec 2026 00:01:00 GMT · <a href="https://www.finextra.com/newsarticle/48881/karta-raises-50m-to-bring-us-credit-cards-to-affluent-foreigners?utm_medium=rssfinextra&amp;utm_source=finextrafeed">→ Read more</a></div>
+    <p class="card-summary">Karta, a fintech that offers affluent international clients a US -issued credit card and &quot;AI concierge&quot;, has raised $50 million in Series B funding.</p>
+  </div>
+
+  <div class="card" style="--source-color:#4ADE80">
+    <div class="chips"><span class="chip" style="--source-color:#4ADE80">AWS</span></div>
+    <h2 class="card-headline">AWS helps agents do more with your data</h2>
+    <div class="card-meta">Wed, 02 Dec 2026 16:31:02 +0000 · <a href="https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/">→ Read more</a></div>
+    <p class="card-summary">New AWS innovations, including Amazon Athena powered by DuckDB, Aurora PostgreSQL integration with S3 Tables, new Aurora capabilities and AWS Context, help AI agents explore business data economically, accurately and at scale.</p>
+  </div>
+
+  <div class="card" style="--source-color:#4ADE80">
+    <div class="chips"><span class="chip" style="--source-color:#4ADE80">AWS</span></div>
+    <h2 class="card-headline">AWS builds for more ambitious agents</h2>
+    <div class="card-meta">Tue, 01 Dec 2026 17:52:24 +0000 · <a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/">→ Read more</a></div>
+    <p class="card-summary">At re:Invent, AWS announced Amazon Ergo, AWS Greenlight, and new Bedrock, Graviton5, and Trainium capabilities to help customers run AI agents at scale with the right quality, cost, and control.</p>
+  </div>
+
+  <div class="card" style="--source-color:#4ADE80">
+    <div class="chips"><span class="chip" style="--source-color:#4ADE80">AWS</span></div>
+    <h2 class="card-headline">AWS is making a higher standard of security possible</h2>
+    <div class="card-meta">Tue, 01 Dec 2026 16:32:44 +0000 · <a href="https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/">→ Read more</a></div>
+    <p class="card-summary">At AWS re:Invent, AWS expanded AWS Continuum with new capabilities for software supply chain, threats, and agents, launched AWS Assurance, and added AWS WAF and Certificate Manager features, helping security teams use AI to set a higher standard of security.</p>
+  </div>
+
+  <div class="card" style="--source-color:#60A5FA">
+    <div class="chips"><span class="chip" style="--source-color:#60A5FA">Azure</span></div>
+    <h2 class="card-headline">From sovereign datacenters to the factory floor: Azure on your terms at Microsoft Ignite 2026</h2>
+    <div class="card-meta">Wed, 02 Dec 2026 17:00:00 +0000 · <a href="https://azure.microsoft.com/en-us/blog/from-sovereign-datacenters-to-the-factory-floor-azure-on-your-terms-at-microsoft-ignite-2026/">→ Read more</a></div>
+    <p class="card-summary">Customers need cloud and AI capabilities that can adapt, including environments where connectivity is limited and critical operations must continue. The post From sovereign datacenters to the factory floor: Azure on your terms at Microsoft Ignite 2026 appeared first on Microsoft Azure Blog .</p>
+  </div>
+
+  <div class="card" style="--source-color:#60A5FA">
+    <div class="chips"><span class="chip" style="--source-color:#60A5FA">Azure</span></div>
+    <h2 class="card-headline">Microsoft and Oracle bring agentic AI into flow of enterprise work</h2>
+    <div class="card-meta">Tue, 17 Nov 2026 18:35:00 +0000 · <a href="https://azure.microsoft.com/en-us/blog/microsoft-and-oracle-bring-agentic-ai-into-flow-of-enterprise-work/">→ Read more</a></div>
+    <p class="card-summary">Our new integrations let AI agents reason across Oracle’s business-critical data. The post Microsoft and Oracle bring agentic AI into flow of enterprise work appeared first on Microsoft Azure Blog .</p>
+  </div>
+
+  <div class="card" style="--source-color:#2DD4BF">
+    <div class="chips"><span class="chip" style="--source-color:#2DD4BF">Fortinet</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">Authentication bypass in administrative interface</h2>
+    <div class="card-meta">Wed, 09 Dec 2026 00:00:00 -0700 · <a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-290">→ Read more</a></div>
+    <p class="card-summary">CVSSv3 Score: 9.6 An improper authentication [CWE-287] vulnerability in FortiManager and FortiAnalyzer may allow an unauthenticated attacker to execute unauthorized code or commands via crafted HTTP or HTTPS requests.This vulnerability was found being exploited in the wild on FortiManager with the following indicators…</p>
+  </div>
+
+  <div class="card" style="--source-color:#2DD4BF">
+    <div class="chips"><span class="chip" style="--source-color:#2DD4BF">Fortinet</span></div>
+    <h2 class="card-headline">Concurrent execution using shared resource with improper synchronization in httpd</h2>
+    <div class="card-meta">Wed, 09 Dec 2026 00:00:00 -0700 · <a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-292">→ Read more</a></div>
+    <p class="card-summary">CVSSv3 Score: 7.5 A Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition') vulnerability [CWE-362] in FortiAnalyzer, FortiAnalyzer Cloud, FortiManager, FortiManager Cloud may allow an unauthenticated remote attacker to corrupt Apache worker memory, causing denial of service via con…</p>
+  </div>
+
+  <div class="card" style="--source-color:#F87171">
+    <div class="chips"><span class="chip" style="--source-color:#F87171">The Register</span></div>
+    <h2 class="card-headline">From space, cloud computing looks like cloud polluting</h2>
+    <div class="card-meta">Wed, 09 Dec 2026 22:45:13 +0000 · <a href="https://www.theregister.com/ai-and-ml/2026/12/09/from-space-cloud-computing-looks-like-cloud-polluting/5315712">→ Read more</a></div>
+    <p class="card-summary">MIT researchers use NASA kit to spot emissions from SpaceX's datacenter power plant - and it's ugly</p>
+  </div>
+
+  <div class="card" style="--source-color:#F87171">
+    <div class="chips"><span class="chip" style="--source-color:#F87171">The Register</span></div>
+    <h2 class="card-headline">Critical Microsoft NemesIIS bug under widespread attack just hours after disclosure</h2>
+    <div class="card-meta">Wed, 09 Dec 2026 20:52:52 +0000 · <a href="https://www.theregister.com/security/2026/12/09/critical-microsoft-nemesiis-bug-under-widespread-attack-just-hours-after-disclosure/5315704">→ Read more</a></div>
+    <p class="card-summary">Thanks, AI</p>
+  </div>
+
+  <div class="card" style="--source-color:#818CF8">
+    <div class="chips"><span class="chip" style="--source-color:#818CF8">MSRC</span></div>
+    <h2 class="card-headline">CVE-2026-122215 Windows Cryptographic Services Remote Code Execution Vulnerability</h2>
+    <div class="card-meta">Wed, 09 Dec 2026 08:00:00 -0800 · <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122215">→ Read more</a></div>
+    <p class="card-summary">Added Window software to the Security Updates table. Customers that are running supported version of Windows are encouraged to update to the indicated version to be protected from this vulnerability.</p>
+  </div>
+
+  <div class="card" style="--source-color:#818CF8">
+    <div class="chips"><span class="chip" style="--source-color:#818CF8">MSRC</span></div>
+    <h2 class="card-headline">CVE-2026-142748 .NET Framework Remote Code Execution Vulnerability</h2>
+    <div class="card-meta">Wed, 09 Dec 2026 08:00:00 -0800 · <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-142748">→ Read more</a></div>
+    <p class="card-summary">Removed incorrectly added rows from the Security Updates table. This is an informational change only.</p>
+  </div>
+
+  <div class="card" style="--source-color:#38BDF8">
+    <div class="chips"><span class="chip" style="--source-color:#38BDF8">Puerto Rico</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">Puerto Rico’s Supreme Court cancels major power contract - Al Jazeera</h2>
+    <div class="card-meta">Thu, 26 Nov 2026 08:00:00 GMT · <a href="https://news.google.com/rss/articles/CBMingFBVV95cUxNRlF5aHpKeWdfTkNuMlo3SDF5UFhZaExSbEd4WGFpd2dfeWtOeVc0dmpyV2F6SlU3LU5HNy0tMkhvVTBVVkZDX2Z3U093RjBSdVV6UnZqdmI1UnZ3TmdNM0RYU0hCMFJDbGJsTUgybVcxNHlsZHF3ZWpJaE93cGZ6SjlHNDJQMVJ5akpFS1BHOG0zejN4b0Y4eE9JZVJWUdIBowFBVV95cUxNYkV2U3dTVmZqZnpIVXRSV0Q3YU8xRjJmbVhqZ1lwbGs1QjBndlRYV2kyakJRVF9PU1E5LUh4U0ZwN21FVEQ2eTZuX25wNHRNQkhhQ3pGOWhqUU5GZG9mQzBleFJsNU1KWXNSUFQ1d1E5YXVGUGVUVnFsOXM4VjJzZEFRaFJ3QkMwWEtscHg0LWkySko5dkk1Z0RFRnJSVUo4aGM4?oc=5">→ Read more</a></div>
+    <p class="card-summary">Puerto Rico’s Supreme Court cancels major power contract Al Jazeera</p>
+  </div>
+
+  <div class="card" style="--source-color:#F472B6">
+    <div class="chips"><span class="chip" style="--source-color:#F472B6">HIPAA Journal</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">Medstreaming Settles Class Action Data Breach Lawsuit</h2>
+    <div class="card-meta">Wed, 09 Dec 2026 16:03:27 +0000 · <a href="https://www.hipaajournal.com/medstreaming-data-breach-settlement/">→ Read more</a></div>
+    <p class="card-summary">Picis Clinical Solutions, Inc., doing business as Medstreaming, has agreed to settle a class action lawsuit stemming from a May […] The post Medstreaming Settles Class Action Data Breach Lawsuit appeared first on The HIPAA Journal .</p>
+  </div>
+
+  <div class="card" style="--source-color:#F472B6">
+    <div class="chips"><span class="chip" style="--source-color:#F472B6">HIPAA Journal</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">UIC College of Medicine, Hoag Hospital Among Latest Healthcare Data Breach Victims</h2>
+    <div class="card-meta">Wed, 09 Dec 2026 15:26:04 +0000 · <a href="https://www.hipaajournal.com/uic-college-medicine-hoag-hospital-data-breaches/">→ Read more</a></div>
+    <p class="card-summary">Patient information has been compromised in cybersecurity incidents at the University of Illinois Chicago, Hoag Memorial Hospital Presbyterian, Margaret Mary […] The post UIC College of Medicine, Hoag Hospital Among Latest Healthcare Data Breach Victims appeared first on The HIPAA Journal .</p>
+  </div>
+
+  <div class="cloud-subhead">Service Health · US Regions</div>
+  <div class="status-ok">✓ All monitored US regions operating normally</div>
+
+  <div class="footer">
+    Morning Briefing · Generated by GitHub Actions · Sources: AWS Status · Azure Status · CISA KEV · Fortinet · BleepingComputer · Dark Reading · SANS ISC · The Register · Hacker News · AWS · Azure · MSRC · HIPAA Journal · Banking IT · Puerto Rico
+  </div>
+
+</div>
+</body>
+</html>
