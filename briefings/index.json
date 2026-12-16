@@ -1,6 +1,6 @@
 {
   "title": "Morning Briefing",
-  "updated": "2026-12-16T04:59:32Z",
+  "updated": "2026-12-16T20:13:55Z",
   "briefings": [
     {
       "date": "2026-12-16",
@@ -8,8 +8,8 @@
       "weekday": "Wednesday",
       "label": "December 16, 2026",
       "stories": 30,
-      "flagged": 9,
-      "note": "30 stories across 15 sources. No active US-region cloud incidents. 9 flagged on your radar, touching Active exploits; Hyper-V; Banking/financial-sector regulation or compliance; Puerto Rico infrastructure or government tech; Healthcare IT."
+      "flagged": 10,
+      "note": "30 stories across 15 sources. No active US-region cloud incidents. 10 flagged on your radar, touching Active exploits; Hyper-V; AWS/Azure deprecations or end-of-support that force action; Puerto Rico infrastructure or government tech; Healthcare IT."
     },
     {
       "date": "2026-12-15",
