@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Morning Briefing &middot; December 30, 2026</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#0B0B0F; --surface:#13131A; --surface-2:#1C1C26;
+  --text:#EDEAE2; --text-muted:#8B8A84;
+  --cyan:#00B4D8; --orange:#E8823A; --red:#F87171; --purple:#A78BFA;
+  --pink:#F472B6; --green:#4ADE80; --blue:#60A5FA;
+}
+*{box-sizing:border-box;}
+body{
+  background:var(--bg); color:var(--text); margin:0; padding:0 20px 40px;
+  font-family:'Inter',sans-serif;
+}
+.masthead{ text-align:center; padding-top:56px; }
+h1.title{
+  font-family:'Fraunces',serif; font-size:80px; font-weight:600;
+  letter-spacing:-2px; margin:0; color:var(--text);
+}
+.tagline{
+  font-family:'Inter',sans-serif; font-size:15px; text-transform:uppercase;
+  letter-spacing:3px; color:var(--text-muted); margin-top:14px;
+}
+hr.rule{ border:none; border-top:1px solid var(--surface-2); max-width:860px; margin:32px auto; }
+
+.legend{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:24px;
+  background:var(--surface); padding:12px 32px; border-radius:40px;
+  max-width:920px; margin:0 auto 0; width:fit-content;
+}
+.legend-item{ display:flex; align-items:center; gap:8px; font-size:12px; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted); }
+.dot{ width:10px; height:10px; border-radius:50%; display:inline-block; }
+
+.editors-note{
+  font-family:'Fraunces',serif; font-style:italic; font-size:24px;
+  max-width:700px; margin:48px auto; text-align:center; color:var(--text);
+  line-height:1.5;
+}
+
+.container{ max-width:860px; margin:0 auto; }
+
+.card{
+  background:var(--surface); border-left:3px solid var(--source-color, var(--cyan));
+  padding:28px 32px; border-radius:8px; margin-bottom:16px;
+  transition:filter 0.15s ease;
+}
+.card:hover{ filter:brightness(1.08); }
+.card:hover .card-headline{ filter:none; }
+
+.chips{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+.chip{
+  font-family:'Inter',sans-serif; font-size:10px; text-transform:uppercase;
+  letter-spacing:0.5px; font-weight:700; padding:5px 12px; border-radius:20px;
+  color:#0B0B0F; background:var(--source-color, var(--cyan)); display:inline-block;
+}
+.chip.radar{ background:var(--orange); color:#0B0B0F; }
+.chip.health{ background:#F87171; color:#0B0B0F; }
+
+.card-headline{
+  font-family:'Fraunces',serif; font-size:32px; font-weight:500;
+  margin:0 0 10px; color:var(--text); line-height:1.15;
+}
+.card-meta{ font-size:12px; color:var(--text-muted); margin-bottom:14px; }
+.card-meta a{ color:var(--text-muted); }
+.card-summary{ font-size:17px; line-height:1.7; color:var(--text); margin:0; }
+
+.cloud-subhead{
+  font-family:'Inter',sans-serif; font-size:12px; text-transform:uppercase;
+  letter-spacing:1.5px; color:var(--text-muted); margin:40px 0 12px;
+}
+.status-ok{
+  font-size:14px; color:var(--text-muted); padding:18px 32px;
+  background:var(--surface); border-radius:8px; margin-bottom:16px;
+}
+
+.skip-title{ font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin:48px 0 12px; }
+.skip-list{ list-style:none; padding:0; margin:0; }
+.skip-list li{ font-size:14px; color:var(--text-muted); margin-bottom:8px; }
+.skip-list a{ color:var(--text-muted); text-decoration:underline; }
+
+.footer{
+  text-align:center; font-size:11px; color:var(--text-muted);
+  padding-top:48px; max-width:860px; margin:0 auto;
+}
+
+</style>
+<style>
+html,body{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y;}
+h1{font-size:clamp(32px,11vw,80px)!important;word-break:break-word;}
+*{max-width:100vw;}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <h1 class="title">MORNING BRIEFING</h1>
+  <div class="tagline">Your daily intelligence feed · Wednesday, December 30, 2026</div>
+</div>
+<hr class="rule">
+
+<div class="legend">
+  <div class="legend-item"><span class="dot" style="background:#4ADE80"></span>AWS Status</div>
+  <div class="legend-item"><span class="dot" style="background:#60A5FA"></span>Azure Status</div>
+  <div class="legend-item"><span class="dot" style="background:#FBBF24"></span>CISA KEV</div>
+  <div class="legend-item"><span class="dot" style="background:#2DD4BF"></span>Fortinet</div>
+  <div class="legend-item"><span class="dot" style="background:#E8823A"></span>BleepingComputer</div>
+  <div class="legend-item"><span class="dot" style="background:#A78BFA"></span>Dark Reading</div>
+  <div class="legend-item"><span class="dot" style="background:#A3E635"></span>SANS ISC</div>
+  <div class="legend-item"><span class="dot" style="background:#F87171"></span>The Register</div>
+  <div class="legend-item"><span class="dot" style="background:#00B4D8"></span>Hacker News</div>
+  <div class="legend-item"><span class="dot" style="background:#4ADE80"></span>AWS</div>
+  <div class="legend-item"><span class="dot" style="background:#60A5FA"></span>Azure</div>
+  <div class="legend-item"><span class="dot" style="background:#818CF8"></span>MSRC</div>
+  <div class="legend-item"><span class="dot" style="background:#F472B6"></span>HIPAA Journal</div>
+  <div class="legend-item"><span class="dot" style="background:#CA8A04"></span>Banking IT</div>
+  <div class="legend-item"><span class="dot" style="background:#38BDF8"></span>Puerto Rico</div>
+</div>
+
+<p class="editors-note">30 stories across 15 sources. No active US-region cloud incidents. 7 flagged on your radar, touching Active exploits; Hyper-V; Banking/financial-sector regulation or compliance; Puerto Rico infrastructure or government tech; Healthcare IT.</p>
+
+<div class="container">
+
+  <div class="card" style="--source-color:#E8823A">
+    <div class="chips"><span class="chip" style="--source-color:#E8823A">BleepingComputer</span></div>
+    <h2 class="card-headline">Princess Cruises phishing emails use real customer booking data</h2>
+    <div class="card-meta">Wed, 30 Dec 2026 11:31:42 -0500 · <a href="https://www.bleepingcomputer.com/news/security/princess-cruises-phishing-emails-use-real-customer-booking-data/">→ Read more</a></div>
+    <p class="card-summary">Princess Cruises customers are being targeted in a phishing campaign that uses legitimate reservation information and company emails to trick recipients into sharing their credit card information. [...]</p>
+  </div>
+
+  <div class="card" style="--source-color:#E8823A">
+    <div class="chips"><span class="chip" style="--source-color:#E8823A">BleepingComputer</span></div>
+    <h2 class="card-headline">Fake IT support hackers moved 44 GB of data to the cloud in 80 minutes</h2>
+    <div class="card-meta">Wed, 30 Dec 2026 10:26:18 -0500 · <a href="https://www.bleepingcomputer.com/news/security/fake-it-support-hackers-moved-44-gb-of-data-to-the-cloud-in-80-minutes/">→ Read more</a></div>
+    <p class="card-summary">An attacker using variants of the SynkLoader malware in fake IT support campaigns exfiltrated more than 43GB of data from a single organization in about 80 minutes. [...]</p>
+  </div>
+
+  <div class="card" style="--source-color:#E8823A">
+    <div class="chips"><span class="chip" style="--source-color:#E8823A">BleepingComputer</span></div>
+    <h2 class="card-headline">Apache Software Foundation discloses breach, resets credentials</h2>
+    <div class="card-meta">Wed, 30 Dec 2026 08:58:29 -0500 · <a href="https://www.bleepingcomputer.com/news/security/apache-software-foundation-discloses-breach-resets-credentials/">→ Read more</a></div>
+    <p class="card-summary">The Apache Software Foundation (ASF) disclosed a security breach after attackers gained access to internal systems and backups in an early December incident. [...]</p>
+  </div>
+
+  <div class="card" style="--source-color:#E8823A">
+    <div class="chips"><span class="chip" style="--source-color:#E8823A">BleepingComputer</span></div>
+    <h2 class="card-headline">Webinar: Why protecting passwords is no longer enough</h2>
+    <div class="card-meta">Wed, 30 Dec 2026 08:10:18 -0500 · <a href="https://www.bleepingcomputer.com/news/security/webinar-why-protecting-passwords-is-no-longer-enough/">→ Read more</a></div>
+    <p class="card-summary">Attackers don't always need to steal passwords to compromise corporate accounts. Join BleepingComputer and Nord Security for a live webinar exploring browser-based attacks and the security blind spots they expose. [...]</p>
+  </div>
+
+  <div class="card" style="--source-color:#FBBF24">
+    <div class="chips"><span class="chip" style="--source-color:#FBBF24">CISA KEV</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">CVE-2026-107105: Trellix HX Console Authentication Bypass Using an Alternate Path or Channel Vulnerability</h2>
+    <div class="card-meta">2026-12-30 · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107105">→ Read more</a></div>
+    <p class="card-summary">Trellix HX Console contains an authentication bypass using an alternate path or channel vulnerability. An unauthenticated remote attacker with network access to an affected HX Console may send specially crafted data to bypass application authorization controls and upload arbitrary files to the security-content update…</p>
+  </div>
+
+  <div class="card" style="--source-color:#FBBF24">
+    <div class="chips"><span class="chip" style="--source-color:#FBBF24">CISA KEV</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">CVE-2026-149566: Broadcom VMware vCenter OS Command Injection Vulnerability</h2>
+    <div class="card-meta">2026-12-30 · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-149566">→ Read more</a></div>
+    <p class="card-summary">Broadcom VMware vCenter contains an OS command injection vulnerability in the sendmail workflow that allows an authenticated attacker with administrative privileges and network access to execute arbitrary commands on vCenter. (Vendor: Broadcom; added to CISA KEV 2026-12-30).</p>
+  </div>
+
+  <div class="card" style="--source-color:#FBBF24">
+    <div class="chips"><span class="chip" style="--source-color:#FBBF24">CISA KEV</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">CVE-2026-13403: Trellix HX Console Server-Side Request Forgery Vulnerability</h2>
+    <div class="card-meta">2026-12-30 · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-13403">→ Read more</a></div>
+    <p class="card-summary">Trellix HX Console contains a server-side request forgery vulnerability in an unauthenticated PDF generation endpoint. An unauthenticated remote attacker can supply an arbitrary code query parameter that causes server-side requests and permits arbitrary command execution. This vulnerability can be chained with CVE-202…</p>
+  </div>
+
+  <div class="card" style="--source-color:#A3E635">
+    <div class="chips"><span class="chip" style="--source-color:#A3E635">SANS ISC</span></div>
+    <h2 class="card-headline">People Remember how you Make them Feel, (Wed, Dec 30th)</h2>
+    <div class="card-meta">Wed, 30 Dec 2026 15:45:03 GMT · <a href="https://isc.sans.edu/diary/rss/33662">→ Read more</a></div>
+    <p class="card-summary">All Human, No AI (yes spellcheck)... It has been a sincere privilege Dr J!</p>
+  </div>
+
+  <div class="card" style="--source-color:#60A5FA">
+    <div class="chips"><span class="chip" style="--source-color:#60A5FA">Azure</span></div>
+    <h2 class="card-headline">GPT-Ada joins 6.3 Astra in Microsoft Foundry: Frontier intelligence for the world’s hardest problems, from the cloud customers trust</h2>
+    <div class="card-meta">Mon, 21 Dec 2026 14:00:00 +0000 · <a href="https://azure.microsoft.com/en-us/blog/gpt-ada-joins-6-3-astra-in-microsoft-foundry-frontier-intelligence-for-the-worlds-hardest-problems-from-the-cloud-customers-trust/">→ Read more</a></div>
+    <p class="card-summary">OpenAI's GPT-Ada arrives in Microsoft Foundry in private preview for a select group of customers. The post GPT-Ada joins 6.3 Astra in Microsoft Foundry: Frontier intelligence for the world’s hardest problems, from the cloud customers trust appeared first on Microsoft Azure Blog .</p>
+  </div>
+
+  <div class="card" style="--source-color:#60A5FA">
+    <div class="chips"><span class="chip" style="--source-color:#60A5FA">Azure</span></div>
+    <h2 class="card-headline">Strengthening security through modernization</h2>
+    <div class="card-meta">Fri, 18 Dec 2026 17:00:25 +0000 · <a href="https://azure.microsoft.com/en-us/blog/strengthening-security-through-modernization/">→ Read more</a></div>
+    <p class="card-summary">Microsoft is accelerating transition to post-quantum cryptography (PQC) across our products and services and working with the industry on standards that protect us all. The post Strengthening security through modernization appeared first on Microsoft Azure Blog .</p>
+  </div>
+
+  <div class="card" style="--source-color:#CA8A04">
+    <div class="chips"><span class="chip" style="--source-color:#CA8A04">Banking IT</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">The biggest fintech trends of 2026</h2>
+    <div class="card-meta">Wed, 30 Dec 2026 09:00:00 GMT · <a href="https://www.finextra.com/newsarticle/48924/the-biggest-fintech-trends-of-2026?utm_medium=rssfinextra&amp;utm_source=finextrafeed">→ Read more</a></div>
+    <p class="card-summary">There were a plethora of developments in the fintech and banking landscape this year. However, looking back, the biggest standouts are the strive towards payments sovereignty, advancement of agentic AI, and rise in support of tokenised deposits and stablecoin.</p>
+  </div>
+
+  <div class="card" style="--source-color:#CA8A04">
+    <div class="chips"><span class="chip" style="--source-color:#CA8A04">Banking IT</span></div>
+    <h2 class="card-headline">UK financial services workers are concerned about the AI skills gap - Imperial College London</h2>
+    <div class="card-meta">Tue, 29 Dec 2026 09:00:00 GMT · <a href="https://www.finextra.com/newsarticle/48921/uk-financial-services-workers-are-concerned-about-the-ai-skills-gap---imperial-college-london?utm_medium=rssfinextra&amp;utm_source=finextrafeed">→ Read more</a></div>
+    <p class="card-summary">Research from Imperial College London found that a third (34%) of financial services professionals fear their skillsets are falling short amid tech innovations.</p>
+  </div>
+
+  <div class="card" style="--source-color:#818CF8">
+    <div class="chips"><span class="chip" style="--source-color:#818CF8">MSRC</span></div>
+    <h2 class="card-headline">CVE-2026-122505 Windows EAP-TTLS Remote Code Execution Vulnerability</h2>
+    <div class="card-meta">Tue, 29 Dec 2026 08:00:00 -0800 · <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122505">→ Read more</a></div>
+    <p class="card-summary">Updated an acknowledgement. This is an informational change only.</p>
+  </div>
+
+  <div class="card" style="--source-color:#818CF8">
+    <div class="chips"><span class="chip" style="--source-color:#818CF8">MSRC</span></div>
+    <h2 class="card-headline">CVE-2026-122560 Windows Host Guardian Service Elevation of Privilege Vulnerability</h2>
+    <div class="card-meta">Tue, 29 Dec 2026 08:00:00 -0800 · <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-122560">→ Read more</a></div>
+    <p class="card-summary">Updated an acknowledgement. This is an informational change only.</p>
+  </div>
+
+  <div class="card" style="--source-color:#4ADE80">
+    <div class="chips"><span class="chip" style="--source-color:#4ADE80">AWS</span></div>
+    <h2 class="card-headline">AWS Ops Agent for FinOps (preview): Analyze costs across your organization in AWS Organizations and ask cost questions from AWS Ops Agent</h2>
+    <div class="card-meta">Mon, 14 Dec 2026 16:30:02 +0000 · <a href="https://aws.amazon.com/blogs/aws/aws-ops-agent-for-finops-preview-analyze-costs-across-your-organization-in-aws-organizations-and-ask-cost-questions-from-aws-ops-agent/">→ Read more</a></div>
+    <p class="card-summary">Analyze costs across AWS Organizations, ask natural language questions about resource-level cost data in Billing and Cost Management Data Hub, and let engineers check costs from AWS Ops Agent.</p>
+  </div>
+
+  <div class="card" style="--source-color:#4ADE80">
+    <div class="chips"><span class="chip" style="--source-color:#4ADE80">AWS</span></div>
+    <h2 class="card-headline">AWS helps agents do more with your data</h2>
+    <div class="card-meta">Wed, 02 Dec 2026 16:31:02 +0000 · <a href="https://aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/">→ Read more</a></div>
+    <p class="card-summary">New AWS innovations, including Amazon Athena powered by DuckDB, Aurora PostgreSQL integration with S3 Tables, new Aurora capabilities and AWS Context, help AI agents explore business data economically, accurately and at scale.</p>
+  </div>
+
+  <div class="card" style="--source-color:#4ADE80">
+    <div class="chips"><span class="chip" style="--source-color:#4ADE80">AWS</span></div>
+    <h2 class="card-headline">AWS builds for more ambitious agents</h2>
+    <div class="card-meta">Tue, 01 Dec 2026 17:52:24 +0000 · <a href="https://aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/">→ Read more</a></div>
+    <p class="card-summary">At re:Invent, AWS announced Amazon Ergo, AWS Greenlight, and new Bedrock, Graviton5, and Trainium capabilities to help customers run AI agents at scale with the right quality, cost, and control.</p>
+  </div>
+
+  <div class="card" style="--source-color:#F87171">
+    <div class="chips"><span class="chip" style="--source-color:#F87171">The Register</span></div>
+    <h2 class="card-headline">SpaceX unveils plans to sling satellites at the the Moon</h2>
+    <div class="card-meta">Wed, 30 Dec 2026 15:26:56 +0000 · <a href="https://www.theregister.com/science/2026/12/30/spacex-unveils-plans-to-sling-satellites-at-the-the-moon/5318627">→ Read more</a></div>
+    <p class="card-summary">Not content with filling Earth orbit with Starlinks, Musk's rocketeers want to have a go at the Moon</p>
+  </div>
+
+  <div class="card" style="--source-color:#F87171">
+    <div class="chips"><span class="chip" style="--source-color:#F87171">The Register</span></div>
+    <h2 class="card-headline">Airport departure board has lost the GPS plot</h2>
+    <div class="card-meta">Wed, 30 Dec 2026 14:40:59 +0000 · <a href="https://www.theregister.com/offbeat/2026/12/30/airport-departure-board-has-lost-the-gps-plot/5318595">→ Read more</a></div>
+    <p class="card-summary">Chrome wants Windows services while passengers just want to get away</p>
+  </div>
+
+  <div class="card" style="--source-color:#2DD4BF">
+    <div class="chips"><span class="chip" style="--source-color:#2DD4BF">Fortinet</span></div>
+    <h2 class="card-headline">Path confusion vulnerability in GUI</h2>
+    <div class="card-meta">Wed, 09 Dec 2026 00:00:00 -0700 · <a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-280">→ Read more</a></div>
+    <p class="card-summary">CVSSv3 Score: 9.8 An Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal') [CWE-22] in the GUI may allow a remote unauthenticated attacker to bypass the authentication and execute any requests as an administrator.This vulnerability is currently under active exploitation with the following indi…</p>
+  </div>
+
+  <div class="card" style="--source-color:#2DD4BF">
+    <div class="chips"><span class="chip" style="--source-color:#2DD4BF">Fortinet</span></div>
+    <h2 class="card-headline">Concurrent execution using shared resource with improper synchronization in httpd</h2>
+    <div class="card-meta">Wed, 09 Dec 2026 00:00:00 -0700 · <a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-292">→ Read more</a></div>
+    <p class="card-summary">CVSSv3 Score: 7.5 A Concurrent Execution using Shared Resource with Improper Synchronization ('Race Condition') vulnerability [CWE-362] in FortiAnalyzer, FortiAnalyzer Cloud, FortiManager, FortiManager Cloud may allow an unauthenticated remote attacker to corrupt Apache worker memory, causing denial of service via con…</p>
+  </div>
+
+  <div class="card" style="--source-color:#38BDF8">
+    <div class="chips"><span class="chip" style="--source-color:#38BDF8">Puerto Rico</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">Puerto Rico Power Grid Faces Uncertainty Amid Debt Dispute - Legis1</h2>
+    <div class="card-meta">Wed, 30 Dec 2026 17:28:17 GMT · <a href="https://news.google.com/rss/articles/CBMifkFVX3lxTE9yaDdOUjFkaDBtb3dsX09wMXg0Mm1LMVFGMlQwTHlXNnFiVUlkeDdBR1BmVFJqdXppYm5FUWJ0RnVWc0pVYS1ydGFHWS1UdlZ0QWx4RGhmX0hUVE1lQ3IxTERQNkUwcFA1bTVpdEhYTTZFcHBzSFI0WWZHeHhsUQ?oc=5">→ Read more</a></div>
+    <p class="card-summary">Puerto Rico Power Grid Faces Uncertainty Amid Debt Dispute Legis1</p>
+  </div>
+
+  <div class="card" style="--source-color:#F472B6">
+    <div class="chips"><span class="chip" style="--source-color:#F472B6">HIPAA Journal</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">Senior Care Facilities Experience Disruption Due to Outages at Three EHR Vendors</h2>
+    <div class="card-meta">Wed, 30 Dec 2026 15:46:25 +0000 · <a href="https://www.hipaajournal.com/senior-care-facilities-experience-disruption-due-to-outages-at-three-ehr-vendors/">→ Read more</a></div>
+    <p class="card-summary">In the past two weeks, three healthcare software companies have identified suspicious activity that resulted in outages and service disruptions. […] The post Senior Care Facilities Experience Disruption Due to Outages at Three EHR Vendors appeared first on The HIPAA Journal .</p>
+  </div>
+
+  <div class="card" style="--source-color:#F472B6">
+    <div class="chips"><span class="chip" style="--source-color:#F472B6">HIPAA Journal</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">Yale New Haven Health to Pay $7 Million to Resolve Multistate Data Breach Investigation</h2>
+    <div class="card-meta">Wed, 30 Dec 2026 13:02:36 +0000 · <a href="https://www.hipaajournal.com/yale-new-haven-health-settlement-ny-ct-ma/">→ Read more</a></div>
+    <p class="card-summary">New York Attorney General Letitia James has announced a $7 million settlement with Yale New Haven Health Services Corporation. The […] The post Yale New Haven Health to Pay $7 Million to Resolve Multistate Data Breach Investigation appeared first on The HIPAA Journal .</p>
+  </div>
+
+  <div class="card" style="--source-color:#00B4D8">
+    <div class="chips"><span class="chip" style="--source-color:#00B4D8">Hacker News</span></div>
+    <h2 class="card-headline">A 26-year-old glibc bug that gives you root without a password</h2>
+    <div class="card-meta">1353 pts · 598 comments · <a href="https://news.ycombinator.com/item?id=51109070">HN discussion</a> · <a href="https://wakefield.co/research/glibc-local-privilege-escalation">→ Read more</a></div>
+    <p class="card-summary">—</p>
+  </div>
+
+  <div class="card" style="--source-color:#00B4D8">
+    <div class="chips"><span class="chip" style="--source-color:#00B4D8">Hacker News</span></div>
+    <h2 class="card-headline">Claude Opus 5.6 silently sabotaged project over its own ethical judgments</h2>
+    <div class="card-meta">1209 pts · 519 comments · <a href="https://news.ycombinator.com/item?id=51114459">HN discussion</a> · <a href="https://twitter.com/GeorgeLubaretsi/status/2138044288638337072">→ Read more</a></div>
+    <p class="card-summary">—</p>
+  </div>
+
+  <div class="card" style="--source-color:#00B4D8">
+    <div class="chips"><span class="chip" style="--source-color:#00B4D8">Hacker News</span></div>
+    <h2 class="card-headline">Ask HN: Is requiring Full Disk Access for a coding test normal now?</h2>
+    <div class="card-meta">915 pts · 629 comments · <a href="https://news.ycombinator.com/item?id=51090202">HN discussion</a> · <a href="https://news.ycombinator.com/item?id=51090202">→ Read more</a></div>
+    <p class="card-summary">—</p>
+  </div>
+
+  <div class="card" style="--source-color:#A78BFA">
+    <div class="chips"><span class="chip" style="--source-color:#A78BFA">Dark Reading</span></div>
+    <h2 class="card-headline">Africa, Latin America Face Cyber-Risks as Digital Transformation Accelerates</h2>
+    <div class="card-meta">Wed, 30 Dec 2026 14:00:00 GMT · <a href="https://www.darkreading.com/cyber-risk/africa-latin-america-cyber-risks-digital-transformation">→ Read more</a></div>
+    <p class="card-summary">The two areas have vied for the questionable honor of riskiest region in 2026, with more than 3,400 attacks targeting organizations, on average, each week.</p>
+  </div>
+
+  <div class="card" style="--source-color:#A78BFA">
+    <div class="chips"><span class="chip" style="--source-color:#A78BFA">Dark Reading</span></div>
+    <h2 class="card-headline">Why One-Size-Fits-All AI Governance Fails in APAC</h2>
+    <div class="card-meta">Wed, 30 Dec 2026 02:00:00 GMT · <a href="https://www.darkreading.com/cybersecurity-operations/one-size-ai-governance-fails-apac">→ Read more</a></div>
+    <p class="card-summary">Global AI strategies often fall short in the Asia-Pacific region. In this video Q&amp;A, IQSIGHT's Sudhir Tiku explains why localized governance, edge AI, and data sovereignty matter, and how to find a better approach.</p>
+  </div>
+
+  <div class="card" style="--source-color:#A78BFA">
+    <div class="chips"><span class="chip" style="--source-color:#A78BFA">Dark Reading</span></div>
+    <h2 class="card-headline">3 AI Adoption Risks That Can Be Corrected — If You Act Now</h2>
+    <div class="card-meta">Tue, 29 Dec 2026 14:30:00 GMT · <a href="https://www.darkreading.com/cybersecurity-operations/ai-adoption-risks-corrected-act-now">→ Read more</a></div>
+    <p class="card-summary">Rapid deployment of AI has expanded enterprise attack surfaces with insecure MCP servers, over-privileged agents, and other issues that threat actors are all too eager to weaponize.</p>
+  </div>
+
+  <div class="cloud-subhead">Service Health · US Regions</div>
+  <div class="status-ok">✓ All monitored US regions operating normally</div>
+
+  <div class="footer">
+    Morning Briefing · Generated by GitHub Actions · Sources: AWS Status · Azure Status · CISA KEV · Fortinet · BleepingComputer · Dark Reading · SANS ISC · The Register · Hacker News · AWS · Azure · MSRC · HIPAA Journal · Banking IT · Puerto Rico
+  </div>
+
+</div>
+</body>
+</html>
