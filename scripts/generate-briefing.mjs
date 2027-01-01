@@ -63,6 +63,16 @@ function escapeHtml(s = "") {
     .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;")
     .replace(/"/g, "&quot;");
 }
+// Feed links are third-party input: escaping alone would still let a
+// `javascript:` URL through, so only http(s) links are kept.
+function safeUrl(u) {
+  try {
+    const p = new URL(String(u).trim());
+    return p.protocol === "https:" || p.protocol === "http:" ? p.href : "#";
+  } catch {
+    return "#";
+  }
+}
 function truncate(s, n) {
   s = (s || "").trim();
   return s.length > n ? s.slice(0, n - 1).trimEnd() + "…" : s;
@@ -183,8 +193,8 @@ async function collectCandidates(sources) {
             url: it.url,
             summary: it.summary || "",
             meta: it.points != null
-              ? `${it.points} pts · ${it.comments} comments · <a href="https://news.ycombinator.com/item?id=${it.hnId}">HN discussion</a>`
-              : (it.published ? stripTags(it.published) : ""),
+              ? `${Number(it.points) || 0} pts · ${Number(it.comments) || 0} comments · <a href="https://news.ycombinator.com/item?id=${encodeURIComponent(it.hnId)}">HN discussion</a>`
+              : (it.published ? escapeHtml(stripTags(it.published)) : ""),
           });
         }
       })
@@ -227,7 +237,7 @@ function renderCard(c, flagged) {
     `<span class="chip" style="--source-color:${c.color}">${escapeHtml(c.sourceName)}</span>` +
     (c.isStatus ? `<span class="chip health">🔴 Service Health</span>` : "") +
     (flagged ? `<span class="chip radar">⚡ On Your Radar</span>` : "");
-  const meta = `${c.meta ? c.meta + " · " : ""}<a href="${escapeHtml(c.url)}">→ Read more</a>`;
+  const meta = `${c.meta ? c.meta + " · " : ""}<a href="${escapeHtml(safeUrl(c.url))}">→ Read more</a>`;
   return `  <div class="card" style="--source-color:${c.color}">
     <div class="chips">${chips}</div>
     <h2 class="card-headline">${escapeHtml(c.title)}</h2>
@@ -286,6 +296,7 @@ async function render({ date, css, sources, candidates, isRadar }) {
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https: data:; base-uri 'none'; form-action 'none'">
 <title>Morning Briefing &middot; ${date.label}</title>
 <style>
 ${css}
@@ -461,3 +472,5 @@ if (process.argv[1] && import.meta.url === `file://${process.argv[1]}`) {
     process.exit(1);
   });
 }
+
+export { render, safeUrl, parseXmlFeed };
