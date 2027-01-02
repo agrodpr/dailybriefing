@@ -45,6 +45,16 @@ function decodeEntities(s = "") {
     .replace(/&quot;/g, '"').replace(/&#0?39;/g, "'").replace(/&apos;/g, "'")
     .replace(/&#x27;/gi, "'").replace(/&#x2F;/gi, "/")
     .replace(/&nbsp;/g, " ")
+    // Named entities the feeds and the older briefings actually use. Without
+    // these, taglineOf() could not find the "·" separator in a `&middot;`
+    // tagline and stored the whole line as the weekday. `&amp;` stays last so
+    // a literal `&amp;middot;` is not decoded twice.
+    .replace(/&middot;/g, "\u00b7").replace(/&bull;/g, "\u2022")
+    .replace(/&mdash;/g, "\u2014").replace(/&ndash;/g, "\u2013")
+    .replace(/&rarr;/g, "\u2192").replace(/&larr;/g, "\u2190")
+    .replace(/&ldquo;/g, "\u201c").replace(/&rdquo;/g, "\u201d")
+    .replace(/&lsquo;/g, "\u2018").replace(/&rsquo;/g, "\u2019")
+    .replace(/&hellip;/g, "\u2026").replace(/&times;/g, "\u00d7")
     .replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n))
     .replace(/&#x([0-9a-f]+);/gi, (_, n) => String.fromCodePoint(parseInt(n, 16)))
     .replace(/&amp;/g, "&");
@@ -444,7 +454,7 @@ function taglineOf(html) {
 // blank `weekday`/`label`. We only append entries for .html files that have
 // no manifest entry at all, which is the self-healing behaviour PIPELINE.md
 // specifies without rewriting history.
-async function resyncManifest(current) {
+export async function resyncManifest(current) {
   const manifestPath = join(BRIEFINGS, "index.json");
   const manifest = JSON.parse(await readFile(manifestPath, "utf8"));
   const existing = new Map((manifest.briefings || []).map((b) => [b.date, b]));

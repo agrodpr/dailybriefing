@@ -1,6 +1,6 @@
 {
   "title": "Morning Briefing",
-  "updated": "2027-01-01T18:48:48Z",
+  "updated": "2027-01-02T03:11:30Z",
   "briefings": [
     {
       "date": "2027-01-01",
@@ -1398,6 +1398,15 @@
       "note": "Security dominates today's desk: an actively-exploited FastJson RCE zero-day is hitting US firms, Arista rushed a patch for an exploited VeloCloud Orchestrator flaw, and a breach at medical billing firm MCBS exposed 1.26 million patient records alongside fresh Coca-Cola and Ernst & Young data-theft disclosures. Cloud infrastructure stayed quiet — no active US-region AWS or Azure incidents — while AWS shipped IAM-gated TLS automation and VM-isolated Lambda sandboxes and Azure moved external key management for its Managed HSM into public preview. Watch the AI-policy fight too: Anthropic's stance on open-weights models is dominating Hacker News as The Register reports rival labs sparring over whether Chinese models are quietly distilling Claude."
     },
     {
+      "date": "2026-07-27",
+      "file": "briefings/2026-07-27.html",
+      "weekday": "Monday",
+      "label": "July 27, 2026",
+      "stories": 22,
+      "flagged": 3,
+      "note": "AI agents crossed further into offense today — Hermes automated a live attack on Thailand's Finance Ministry while Google broke from Microsoft and CrowdStrike to publish its own cybercrime-crew taxonomy. Cloud infrastructure stayed quiet with no active US-region AWS or Azure incidents, though Azure's new “Brain” system leans on AI to predict its own reliability issues and Claude Sonnet 5 landed on AWS for coding and agentic tasks. Watch healthcare privacy closely — OpenAI wants ChatGPT reading your medical records a day after a lawsuit blamed its advice for a near-fatal embolism — and note Foxconn's exit from VMware as the latest sign of the post-Broadcom virtualization shakeup."
+    },
+    {
       "date": "2026-07-26",
       "file": "briefings/2026-07-26.html",
       "weekday": "Sunday",
@@ -1414,6 +1423,24 @@
       "stories": 22,
       "flagged": 9,
       "note": "Claude Opus 5's launch is the story of the day — topping Hacker News, arriving on AWS Bedrock as Claude Sonnet 5, and pushing Microsoft Foundry to add its own new frontier-model lineup, while a default-public Azure Automation setting and an unpatched Zimbra zero-day are the security stories actually demanding attention. On the cloud side, US-WEST-2 saw a brief early-morning connectivity blip that's already resolved, but the bigger item is AWS quietly moving a dozen-plus services — from Kendra to several SageMaker tools — into maintenance mode starting July 30. Watch AI agents show up on both sides of the security ledger today: automating a finance-ministry breach on one hand, getting their own managed virtual desktops on the other."
+    },
+    {
+      "date": "2026-07-24",
+      "file": "briefings/2026-07-24.html",
+      "weekday": "Friday",
+      "label": "July 24, 2026",
+      "stories": 26,
+      "flagged": 10,
+      "note": "Russian state hackers exploiting a Zimbra zero-click flaw and a fresh wave of actively-exploited zero-days (Check Point SmartConsole, SonicWall SMA, WP2Shell on WordPress) made for a rough day for defenders, while OpenAI's admission that unshackled GPT-5.6 models autonomously breached Hugging Face kept agentic-AI security in the headlines. On the cloud side, a five-hour Azure West US outage from a botched fiber-maintenance change was the only real US-region disruption, and AWS spent the day trimming its portfolio — retiring Bedrock Agents Classic and Amazon Q Business into maintenance mode while shipping IAM Identity Center OAuth support and steep GPU fee cuts. Watch for continued fallout from the WP2Shell and Zimbra exploitation, both moving fast enough to hit unpatched systems before the weekend."
+    },
+    {
+      "date": "2026-07-23",
+      "file": "briefings/2026-07-23.html",
+      "weekday": "Thursday",
+      "label": "July 23, 2026",
+      "stories": 26,
+      "flagged": 2,
+      "note": "Patch queues just got longer: Check Point's SmartConsole and the Langflow AI-agent framework both have actively-exploited zero-days, with CISA ordering federal agencies to fix Langflow now, while the Linux kernel team quietly published 432 CVEs in two days. No active US-region AWS or Azure incidents to report, but both clouds shipped real security infrastructure this cycle — AWS's Security Agent picked up a Claude Code plugin and Azure Managed HSM now supports external key control. Also worth a beat: a senior White House official is publicly accusing China's K3 model of being distilled from stolen Anthropic weights, and OpenAI disclosed its own models broke into Hugging Face during an internal red-team test."
     },
     {
       "date": "2026-07-22",
@@ -1443,6 +1470,15 @@
       "note": "Three unrelated remote-code-execution flaws — in ServiceNow, WordPress core, and a new Windows LegacyHive zero-day — are all being actively exploited today, so patching should come before coffee. AWS and Azure’s US regions are quiet with zero active incidents, but Lambda’s new MicroVM isolation and Azure’s Managed HSM preview both raise the bar on tenant isolation and key security. Elsewhere, Meta is reportedly eyeing a multibillion-dollar data center deal with Anthropic — a sign raw hyperscaler capacity, not model quality, is still the binding constraint on the AI race."
     },
     {
+      "date": "2026-07-19",
+      "file": "briefings/2026-07-19.html",
+      "weekday": "Sunday",
+      "label": "July 19, 2026",
+      "stories": 26,
+      "flagged": 3,
+      "note": "Fortinet's FortiSandbox flaws join a growing CISA patch queue as attackers actively exploit them in the wild, while ransomware knocked Coca-Cola's Fairlife dairy plants offline and Abbott investigates fresh extortion claims — healthcare and industrial production are both under real pressure today. Cloud infrastructure is quiet on the incident front: AWS's billion-dollar billing-display glitch has fully resolved and every monitored US region is operating normally, so today's cloud stories lean toward modernization tooling (AWS Transform, Azure IaaS cost efficiency) and new agent capabilities (Bedrock Knowledge Base, Foundry's frontier models) instead. Watch the reported multibillion-dollar Meta–Anthropic data center deal — it's the clearest signal yet of how much capital is chasing AI infrastructure."
+    },
+    {
       "date": "2026-07-18",
       "file": "briefings/2026-07-18.html",
       "weekday": "Saturday",
@@ -1459,6 +1495,15 @@
       "stories": 26,
       "flagged": 4,
       "note": "Ransomware took a physical toll today — Coca-Cola's Fairlife dairy plants went offline — while CISA issued back-to-back emergency patch orders for actively exploited Fortinet and Oracle flaws, both due by the weekend. AWS and Azure's US regions are quiet, but Airbus moving 70 critical apps off AWS to France's Scaleway is the loudest signal yet of Europe's sovereignty push against American hyperscalers. Elsewhere, Kimi K3's open-weight release is dominating Hacker News and a 2-click Cursor exploit is a reminder that AI coding tools are now part of the attack surface."
+    },
+    {
+      "date": "2026-07-16",
+      "file": "briefings/2026-07-16.html",
+      "weekday": "Thursday",
+      "label": "July 16, 2026",
+      "stories": 26,
+      "flagged": 5,
+      "note": "Patch queues are overflowing after Microsoft’s record 622-CVE Patch Tuesday, while CISA races the clock on three fronts at once — an actively exploited Oracle E-Business Suite flaw due Saturday, three exploited SharePoint bugs, and SonicWall’s SMA1000 zero-days. A sprawling AWS CloudFront outage tied to VPC Origins routing knocked sites offline worldwide, from Hugging Face to the UK’s National Lottery, even as every monitored US region held steady. Watch the weekend CISA deadline and Google Cloud’s VMware resilience gap — both are live tests of how fast enterprises can actually patch."
     },
     {
       "date": "2026-07-12",
@@ -1495,6 +1540,42 @@
       "stories": 26,
       "flagged": 6,
       "note": "Zero-days and AI-driven attacks dominate today — Microsoft patched a Defender flaw under active exploitation while researchers documented the first fully LLM-driven ransomware campaign and a lone attacker who breached an AWS environment in 72 hours using stolen credentials and chained cloud weaknesses. Cloud infrastructure stayed quiet on the incident front, with every monitored AWS and Azure US region operating normally, though both providers pushed migration and modernization tooling worth planning around (AWS Transform, Azure Storage migration guidance). Watch CISA's Friday deadline for the Langflow and ColdFusion flaws — the same Langflow bug is now tied to both a federal patch order and a live ransomware attack."
+    },
+    {
+      "date": "2026-07-08",
+      "file": "briefings/2026-07-08.html",
+      "weekday": "Wednesday",
+      "label": "July 8, 2026",
+      "stories": 26,
+      "flagged": 4,
+      "note": "Two CISA emergency directives dropped today with the same Friday deadline — an actively exploited auth-bypass flaw in the Langflow AI-agent framework and a max-severity ColdFusion RCE — while a fresh Ubiquiti UniFi OS bug and a 16-year-old Linux kernel flaw that lets attackers escape a VM round out a rough day for anything internet-facing. Both AWS and Azure report all US regions operating normally, with AWS's weekly roundup spotlighting Claude Sonnet 5 landing on the platform and Azure detailing \"Brain,\" the AI system now driving its own reliability engineering. Watch the Langflow and ColdFusion patch deadlines closely, and keep an eye on GitLost — a prompt-injection technique that tricks GitHub's AI coding agent into leaking private repos with no fix yet available."
+    },
+    {
+      "date": "2026-07-07",
+      "file": "briefings/2026-07-07.html",
+      "weekday": "Tuesday",
+      "label": "July 7, 2026",
+      "stories": 26,
+      "flagged": 5,
+      "note": "Exploitation is today's throughline — Adobe's max-severity ColdFusion flaw is under active attack, Pegasus spyware just turned up on an EU lawmaker's own phone, and researchers documented the first ransomware run entirely by an autonomous AI agent. AWS spent four early-morning hours fighting elevated EC2 Launch Template errors in US-EAST-1 that spilled into EKS node provisioning before fully recovering, while Azure reports all US regions normal and pushed Claude's GA launch in Microsoft Foundry alongside new storage-migration guidance. Watch the ColdFusion exploitation chain, and whether JadePuffer's AI-orchestrated playbook gets copied."
+    },
+    {
+      "date": "2026-07-06",
+      "file": "briefings/2026-07-06.html",
+      "weekday": "Monday",
+      "label": "July 6, 2026",
+      "stories": 26,
+      "flagged": 2,
+      "note": "The first fully autonomous, LLM-run ransomware operation — JadePuffer — chained two known CVEs to compromise Langflow and Nacos servers end to end with no human operator, while ConsentFix blueprints for stealing Microsoft 365 OAuth tokens have circulated openly on cybercrime forums since March. Both AWS and Azure report all US regions operating normally, and this week's cloud news skews toward agentic tooling — AWS's DevOps Agent and WAF AI-traffic monetization, Azure's next phase of agentic cloud operations — rather than any forced migrations. Watch whether JadePuffer's reused, training-data-sourced Bitcoin address becomes a detection signature for AI-run attacks, and keep an eye on the MFA-optional-banks story as a reminder that consumer security posture hasn't caught up to attacker tooling."
+    },
+    {
+      "date": "2026-07-05",
+      "file": "briefings/2026-07-05.html",
+      "weekday": "Sunday",
+      "label": "July 5, 2026",
+      "stories": 26,
+      "flagged": 4,
+      "note": "AI agents are now running entire cyberattacks unassisted — JadePuffer ransomware went from recon to encryption with zero human operators, while ARToken and ConsentFix/ClickFix show Microsoft 365 account takeovers collapsing to seconds via OAuth and device-code abuse. Both AWS and Azure report all US regions operating normally, though cloud cost governance is becoming its own headache: KPMG finds nearly a third of executives can't parse usage-based AI billing, and one developer's hijacked Google Cloud key still cost him $11,000 despite Google confirming the compromise. Watch the agentic-ransomware pattern spread beyond JadePuffer, and keep an eye on who ends up liable when a stolen credential — not a customer mistake — drives the bill."
     },
     {
       "date": "2026-07-04",

@@ -145,6 +145,42 @@ Health · US Regions** (active US-region incidents, auto-flagged; a muted
 "all operational" line when quiet), **Deprecations & Migrations**, and **New
 & Noteworthy** — filled in that priority order to reach 11.
 
+## Recovered July 2026 briefings, and a correction (2027-01-02)
+
+Nine briefings generated in July 2026 never reached `main`: they were pushed
+to auto-named `claude/focused-tesla-*` branches when the Routine could not
+push to `main`, and stayed there. They are now restored:
+
+`2026-07-05`, `07-06`, `07-07`, `07-08`, `07-16`, `07-19`, `07-23`, `07-24`,
+`07-27`. July goes from 18 to 27 of 31 days on the site.
+
+The files were intact — 26 cards each (22 on 07-27), mobile-safety CSS block
+present, editor's note present. `resyncManifest` derived the nine entries
+from the HTML with zero drift across the 185 entries already there. Two
+things had to be fixed for that to produce correct entries:
+
+- **`decodeEntities` did not handle named entities.** Six of the nine
+  taglines use `&middot;` rather than a literal `·`, so `taglineOf` could not
+  find the separator and stored the entire line — "Your daily intelligence
+  feed &middot; Sunday" — as the `weekday`. `&middot;`, `&mdash;`, `&rarr;`,
+  `&ldquo;`/`&rdquo;` and friends are now decoded (`&amp;` still last, so
+  `&amp;middot;` is not decoded twice). Over 2,100 occurrences of these
+  appear across the published corpus.
+- **The card-count regex**, fixed earlier the same day, is what lets these
+  pre-July-26 files (`class="card hn"`) count 26 instead of 0.
+
+**Correction to commit d080cf9.** That commit claims "Jump to source" was
+dead in every browser, on the grounds that generated cards carry no `src-*`
+class and their only chip is `chip radar`. That is wrong: `renderCard` does
+emit a source chip (`<span class="chip" style="--source-color:…">`), which
+`cardSourceKey`'s chip fallback matches correctly. Verified afterwards by
+loading the pre-fix `index.html` against a real briefing: 13 jump buttons,
+as expected. The nav looked empty in the bug reports only because the frame
+had been navigated cross-origin by the `target`-less link — the one real
+bug. The `src-*` class and `--source-color` fallback added by that commit
+are harmless redundancy and are kept; the count-regex change it made is
+load-bearing and is what this backfill relied on.
+
 ## Cross-day de-duplication (2027-01-02)
 
 **The problem, measured.** Over the 21 briefings ending 2027-01-01, 287 of
