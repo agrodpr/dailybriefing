@@ -41,6 +41,12 @@ it, or the two will race to write the same file.
   spend, nothing that can rate-limit or refuse. If you ever reintroduce
   an LLM step, it must be optional enrichment that degrades to feed text
   — never something that can block the deploy.
+- **A card's `class` and the manifest's story count are coupled.** Cards are
+  emitted as `class="card src-<sourceKey>"`; `index.html`'s `cardSourceKey()`
+  reads that class to build the "Jump to source" nav, and `resyncManifest`
+  counts cards with a whitespace-token regex. Change the class and you must
+  change the regex in the same commit, or every briefing records
+  `stories: 0`. A plain `/class="card"/` match is what broke before.
 - **Stories are de-duplicated across days.** `dedupe_days` in
   `briefings/sources.json` (default 14) makes the generator skip any URL
   already published in that many previous briefings, reading them straight

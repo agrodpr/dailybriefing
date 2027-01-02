@@ -234,7 +234,7 @@ body{
 .toptop:hover{ background:#262633; }
 
 /* ───────── MAIN ───────── */
-.main{ flex:1; display:flex; flex-direction:column; min-width:0; position:relative; }
+.main{ flex:1; display:flex; flex-direction:column; min-width:0; min-height:0; position:relative; }
 .topbar{
   position:absolute; top:0; left:0; right:0; z-index:4;
   display:flex; align-items:center; gap:14px;
@@ -269,7 +269,11 @@ body{
 .openbtn:hover{ color:var(--text); border-color:var(--text-muted); }
 
 .viewer{ flex:1; position:relative; background:var(--bg); }
-.viewer iframe{ width:100%; height:100%; border:none; display:block; }
+/* Absolute-position the frame inside the (position:relative) .viewer rather
+   than sizing it with height:100%. WebKit does not resolve a percentage height
+   against a parent whose own height comes from `flex:1`, so in Safari the frame
+   collapsed to 0px and the briefing looked like an empty black panel. */
+.viewer iframe{ position:absolute; inset:0; width:100%; height:100%; border:none; display:block; }
 
 .state{
   position:absolute; inset:0;
@@ -374,12 +378,20 @@ let SOURCES = [
   {key:"azure",    name:"Azure",            color:"#60A5FA"},
 ];
 let LABEL_TO_KEY = {};
+let COLOR_TO_KEY = {};
+
+const normColor = c => String(c || "").trim().toLowerCase();
 
 function rebuildLabelMap(){
   LABEL_TO_KEY = {};
+  COLOR_TO_KEY = {};
   SOURCES.forEach(s => {
     LABEL_TO_KEY[s.name.toLowerCase()] = s.key;
     (s.aliases || []).forEach(a => { LABEL_TO_KEY[String(a).toLowerCase()] = s.key; });
+    // First roster entry wins: AWS/AWS Status and Azure/Azure Status share a
+    // colour on purpose, and grouping a status card under its cloud is right.
+    const col = normColor(s.color);
+    if(col && !(col in COLOR_TO_KEY)) COLOR_TO_KEY[col] = s.key;
   });
 }
 
@@ -434,7 +446,11 @@ function todayISO(){
   return d.getFullYear()+"-"+String(d.getMonth()+1).padStart(2,"0")+"-"+String(d.getDate()).padStart(2,"0");
 }
 
-/* Identify a card's source: prefer src-* class, fall back to first non-radar chip text */
+/* Identify a card's source: prefer the src-* class, then a non-radar chip, then
+   the inline --source-color. The colour fallback matters: briefings generated
+   before the src-* class existed carry no other source marker, and their only
+   chip is `chip radar`, which the selector below deliberately skips - so every
+   card resolved to null and the entire roster collapsed into "Also monitoring". */
 function cardSourceKey(card){
   for(const c of card.classList){
     if(c.startsWith("src-")) return c.slice(4);
@@ -444,6 +460,8 @@ function cardSourceKey(card){
     const key = LABEL_TO_KEY[chip.textContent.trim().toLowerCase()];
     if(key) return key;
   }
+  const col = normColor(card.style.getPropertyValue("--source-color"));
+  if(col && COLOR_TO_KEY[col]) return COLOR_TO_KEY[col];
   return null;
 }
 
@@ -463,10 +481,26 @@ function attachTopbarScroll(win){
 }
 
 /* After the iframe loads: hide its inline legend, then build the source nav */
+/* Force every outbound link in the briefing to open in a new tab.
+   Briefings render inside this iframe, so a same-tab link navigates the FRAME
+   to the article. News sites send X-Frame-Options: DENY, the browser blocks
+   the load, and the reader is left with an empty panel and no way back - the
+   frame is now cross-origin, so even the source nav goes blank. The generator
+   emits target=_blank on new briefings; this repairs every briefing already
+   published, without regenerating any of them. */
+function externalizeLinks(doc){
+  if(!doc) return;
+  doc.querySelectorAll('a[href^="http"]').forEach(a => {
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+  });
+}
+
 function onFrameReady(){
   $("loadState").classList.add("hidden");
   let doc = null;
   try { doc = $("viewer").contentDocument; } catch(e){ /* cross-origin */ }
+  externalizeLinks(doc);
   buildSources(doc);
   try { attachTopbarScroll($("viewer").contentWindow); } catch(e){}
 }

@@ -256,7 +256,7 @@ async function collectCandidates(sources, seen = new Set()) {
             url: it.url,
             summary: it.summary || "",
             meta: it.points != null
-              ? `${Number(it.points) || 0} pts · ${Number(it.comments) || 0} comments · <a href="https://news.ycombinator.com/item?id=${encodeURIComponent(it.hnId)}">HN discussion</a>`
+              ? `${Number(it.points) || 0} pts · ${Number(it.comments) || 0} comments · <a href="https://news.ycombinator.com/item?id=${encodeURIComponent(it.hnId)}" target="_blank" rel="noopener noreferrer">HN discussion</a>`
               : (it.published ? escapeHtml(stripTags(it.published)) : ""),
           });
         }
@@ -317,8 +317,12 @@ function renderCard(c, flagged) {
     `<span class="chip" style="--source-color:${c.color}">${escapeHtml(c.sourceName)}</span>` +
     (c.isStatus ? `<span class="chip health">🔴 Service Health</span>` : "") +
     (flagged ? `<span class="chip radar">⚡ On Your Radar</span>` : "");
-  const meta = `${c.meta ? c.meta + " · " : ""}<a href="${escapeHtml(safeUrl(c.url))}">→ Read more</a>`;
-  return `  <div class="card" style="--source-color:${c.color}">
+  // target=_blank is load-bearing, not cosmetic: briefings are viewed inside
+  // an iframe on index.html, so a same-tab link navigates the FRAME to the
+  // article. News sites send X-Frame-Options: DENY, the browser blocks it, and
+  // the reader is left staring at an empty panel with no way back.
+  const meta = `${c.meta ? c.meta + " · " : ""}<a href="${escapeHtml(safeUrl(c.url))}" target="_blank" rel="noopener noreferrer">→ Read more</a>`;
+  return `  <div class="card src-${escapeHtml(c.sourceKey)}" style="--source-color:${c.color}">
     <div class="chips">${chips}</div>
     <h2 class="card-headline">${escapeHtml(c.title)}</h2>
     <div class="card-meta">${meta}</div>
@@ -477,7 +481,7 @@ async function resyncManifest(current) {
       file: `briefings/${f}`,
       weekday,
       label: label || date,
-      stories: (html.match(/class="card"/g) || []).length,
+      stories: (html.match(/class="(?:[^"]*\s)?card(?:\s[^"]*)?"/g) || []).length,
       flagged: (html.match(/on your radar/gi) || []).length,
       note: noteM ? stripTags(noteM[1]) : "",
     });
