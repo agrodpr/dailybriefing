@@ -1,7 +1,16 @@
 {
   "title": "Morning Briefing",
-  "updated": "2027-01-02T03:11:30Z",
+  "updated": "2027-01-02T17:21:03Z",
   "briefings": [
+    {
+      "date": "2027-01-02",
+      "file": "briefings/2027-01-02.html",
+      "weekday": "Saturday",
+      "label": "January 2, 2027",
+      "stories": 38,
+      "flagged": 12,
+      "note": "38 stories across 17 sources. No active US-region cloud incidents. 12 flagged on your radar, touching Active exploits; Healthcare IT; Banking/financial-sector regulation or compliance; Puerto Rico infrastructure or government tech."
+    },
     {
       "date": "2027-01-01",
       "file": "briefings/2027-01-01.html",

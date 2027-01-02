@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src https: data:; base-uri 'none'; form-action 'none'">
+<title>Morning Briefing &middot; January 2, 2027</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400;1,9..144,500&family=Inter:wght@400;500;600;700&display=swap');
+
+:root{
+  --bg:#0B0B0F; --surface:#13131A; --surface-2:#1C1C26;
+  --text:#EDEAE2; --text-muted:#8B8A84;
+  --cyan:#00B4D8; --orange:#E8823A; --red:#F87171; --purple:#A78BFA;
+  --pink:#F472B6; --green:#4ADE80; --blue:#60A5FA;
+}
+*{box-sizing:border-box;}
+body{
+  background:var(--bg); color:var(--text); margin:0; padding:0 20px 40px;
+  font-family:'Inter',sans-serif;
+}
+.masthead{ text-align:center; padding-top:56px; }
+h1.title{
+  font-family:'Fraunces',serif; font-size:80px; font-weight:600;
+  letter-spacing:-2px; margin:0; color:var(--text);
+}
+.tagline{
+  font-family:'Inter',sans-serif; font-size:15px; text-transform:uppercase;
+  letter-spacing:3px; color:var(--text-muted); margin-top:14px;
+}
+hr.rule{ border:none; border-top:1px solid var(--surface-2); max-width:860px; margin:32px auto; }
+
+.legend{
+  display:flex; flex-wrap:wrap; justify-content:center; gap:24px;
+  background:var(--surface); padding:12px 32px; border-radius:40px;
+  max-width:920px; margin:0 auto 0; width:fit-content;
+}
+.legend-item{ display:flex; align-items:center; gap:8px; font-size:12px; text-transform:uppercase; letter-spacing:0.5px; color:var(--text-muted); }
+.dot{ width:10px; height:10px; border-radius:50%; display:inline-block; }
+
+.editors-note{
+  font-family:'Fraunces',serif; font-style:italic; font-size:24px;
+  max-width:700px; margin:48px auto; text-align:center; color:var(--text);
+  line-height:1.5;
+}
+
+.container{ max-width:860px; margin:0 auto; }
+
+.card{
+  background:var(--surface); border-left:3px solid var(--source-color, var(--cyan));
+  padding:28px 32px; border-radius:8px; margin-bottom:16px;
+  transition:filter 0.15s ease;
+}
+.card:hover{ filter:brightness(1.08); }
+.card:hover .card-headline{ filter:none; }
+
+.chips{ display:flex; flex-wrap:wrap; gap:8px; margin-bottom:14px; }
+.chip{
+  font-family:'Inter',sans-serif; font-size:10px; text-transform:uppercase;
+  letter-spacing:0.5px; font-weight:700; padding:5px 12px; border-radius:20px;
+  color:#0B0B0F; background:var(--source-color, var(--cyan)); display:inline-block;
+}
+.chip.radar{ background:var(--orange); color:#0B0B0F; }
+.chip.health{ background:#F87171; color:#0B0B0F; }
+
+.card-headline{
+  font-family:'Fraunces',serif; font-size:32px; font-weight:500;
+  margin:0 0 10px; color:var(--text); line-height:1.15;
+}
+.card-meta{ font-size:12px; color:var(--text-muted); margin-bottom:14px; }
+.card-meta a{ color:var(--text-muted); }
+.card-summary{ font-size:17px; line-height:1.7; color:var(--text); margin:0; }
+
+.cloud-subhead{
+  font-family:'Inter',sans-serif; font-size:12px; text-transform:uppercase;
+  letter-spacing:1.5px; color:var(--text-muted); margin:40px 0 12px;
+}
+.status-ok{
+  font-size:14px; color:var(--text-muted); padding:18px 32px;
+  background:var(--surface); border-radius:8px; margin-bottom:16px;
+}
+
+.skip-title{ font-size:11px; text-transform:uppercase; letter-spacing:1px; color:var(--text-muted); margin:48px 0 12px; }
+.skip-list{ list-style:none; padding:0; margin:0; }
+.skip-list li{ font-size:14px; color:var(--text-muted); margin-bottom:8px; }
+.skip-list a{ color:var(--text-muted); text-decoration:underline; }
+
+.footer{
+  text-align:center; font-size:11px; color:var(--text-muted);
+  padding-top:48px; max-width:860px; margin:0 auto;
+}
+
+</style>
+<style>
+html,body{overflow-x:hidden;overscroll-behavior-x:none;touch-action:pan-y;}
+h1{font-size:clamp(32px,11vw,80px)!important;word-break:break-word;}
+*{max-width:100vw;}
+</style>
+</head>
+<body>
+
+<div class="masthead">
+  <h1 class="title">MORNING BRIEFING</h1>
+  <div class="tagline">Your daily intelligence feed · Saturday, January 2, 2027</div>
+</div>
+<hr class="rule">
+
+<div class="legend">
+  <div class="legend-item"><span class="dot" style="background:#4ADE80"></span>AWS Status</div>
+  <div class="legend-item"><span class="dot" style="background:#60A5FA"></span>Azure Status</div>
+  <div class="legend-item"><span class="dot" style="background:#FBBF24"></span>CISA KEV</div>
+  <div class="legend-item"><span class="dot" style="background:#2DD4BF"></span>Fortinet</div>
+  <div class="legend-item"><span class="dot" style="background:#E8823A"></span>BleepingComputer</div>
+  <div class="legend-item"><span class="dot" style="background:#A78BFA"></span>Dark Reading</div>
+  <div class="legend-item"><span class="dot" style="background:#A3E635"></span>SANS ISC</div>
+  <div class="legend-item"><span class="dot" style="background:#F87171"></span>The Register</div>
+  <div class="legend-item"><span class="dot" style="background:#00B4D8"></span>Hacker News</div>
+  <div class="legend-item"><span class="dot" style="background:#4ADE80"></span>AWS</div>
+  <div class="legend-item"><span class="dot" style="background:#60A5FA"></span>Azure</div>
+  <div class="legend-item"><span class="dot" style="background:#818CF8"></span>MSRC</div>
+  <div class="legend-item"><span class="dot" style="background:#F472B6"></span>HIPAA Journal</div>
+  <div class="legend-item"><span class="dot" style="background:#CA8A04"></span>Banking IT</div>
+  <div class="legend-item"><span class="dot" style="background:#D97706"></span>Banking Regulation</div>
+  <div class="legend-item"><span class="dot" style="background:#D946EF"></span>AI</div>
+  <div class="legend-item"><span class="dot" style="background:#38BDF8"></span>Puerto Rico</div>
+</div>
+
+<p class="editors-note">38 stories across 17 sources. No active US-region cloud incidents. 12 flagged on your radar, touching Active exploits; Healthcare IT; Banking/financial-sector regulation or compliance; Puerto Rico infrastructure or government tech.</p>
+
+<div class="container">
+
+  <div class="card src-cisa" style="--source-color:#FBBF24">
+    <div class="chips"><span class="chip" style="--source-color:#FBBF24">CISA KEV</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">CVE-2026-107101: Trellix HX Console Authentication Bypass by Spoofing Vulnerability</h2>
+    <div class="card-meta">2026-12-30 · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-107101" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">Trellix HX Console contains an authentication bypass by spoofing vulnerability caused by improper Host header validation. An unauthenticated remote attacker can inject a crafted Host header to bypass authentication and gain access to protected information. This vulnerability can be chained with CVE-2026-107105 and CVE…</p>
+  </div>
+
+  <div class="card src-cisa" style="--source-color:#FBBF24">
+    <div class="chips"><span class="chip" style="--source-color:#FBBF24">CISA KEV</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">CVE-2026-94182: PaperCut NG/MF Weak Authentication Vulnerability</h2>
+    <div class="card-meta">2026-12-30 · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-94182" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">PaperCut NG/MF contains a weak authentication vulnerability in its Release Station XML-RPC functionality that can allow an unauthenticated remote attacker to obtain a valid authentication token and access protected application functionality. (Vendor: PaperCut; added to CISA KEV 2026-12-30).</p>
+  </div>
+
+  <div class="card src-cisa" style="--source-color:#FBBF24">
+    <div class="chips"><span class="chip" style="--source-color:#FBBF24">CISA KEV</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">CVE-2026-160616: PaperCut NG/MF Insufficient Granularity of Access Control Vulnerability</h2>
+    <div class="card-meta">2026-12-30 · <a href="https://nvd.nist.gov/vuln/detail/CVE-2026-160616" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">PaperCut NG/MF contains an insufficient granularity of access control vulnerability in an external API that allows an authenticated nonprivileged attacker to modify restricted configuration and security settings. (Vendor: PaperCut; added to CISA KEV 2026-12-30).</p>
+  </div>
+
+  <div class="card src-fortinet" style="--source-color:#2DD4BF">
+    <div class="chips"><span class="chip" style="--source-color:#2DD4BF">Fortinet</span></div>
+    <h2 class="card-headline">SSHole password authentication bypass (CVE-2026-123158)</h2>
+    <div class="card-meta">Mon, 14 Dec 2026 00:00:00 -0700 · <a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-297" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">CVSSv3 Score: 8.1 CVE-2026-123158sshd in OpenSSH before 10.6p2 on Linux, when musl libc is used without PAM, lacks a workaround for a password authentication bypass (related to misinterpretation of whether a string is intended to be a password hash). For some configurations of accounts, any password between 256 and 10…</p>
+  </div>
+
+  <div class="card src-fortinet" style="--source-color:#2DD4BF">
+    <div class="chips"><span class="chip" style="--source-color:#2DD4BF">Fortinet</span></div>
+    <h2 class="card-headline">Incorrect comparison in clusterd</h2>
+    <div class="card-meta">Wed, 09 Dec 2026 00:00:00 -0700 · <a href="https://fortiguard.fortinet.com/psirt/FG-IR-26-293" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">CVSSv3 Score: 8.2 An Incorrect Comparison vulnerability [CWE-697] in FortiManager, FortiAnalyzer, FortiManager Cloud, FortiAnalyzer Cloud may allow an unauthenticated remote attacker to perform a denial of service attack via http requests.Note that FortiManager and FortiManager Cloud are impacted only if FAZ features…</p>
+  </div>
+
+  <div class="card src-bc" style="--source-color:#E8823A">
+    <div class="chips"><span class="chip" style="--source-color:#E8823A">BleepingComputer</span></div>
+    <h2 class="card-headline">Roblox warns of malicious games that can hack players' Windows PCs</h2>
+    <div class="card-meta">Sat, 02 Jan 2027 11:04:44 -0500 · <a href="https://www.bleepingcomputer.com/news/security/roblox-warns-of-malicious-games-that-can-hack-players-windows-pcs/" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">Roblox is warning players that attackers exploited remote code execution (RCE) vulnerabilities in malicious games to execute code on Windows computers, potentially stealing login credentials and installing malware. [...]</p>
+  </div>
+
+  <div class="card src-bc" style="--source-color:#E8823A">
+    <div class="chips"><span class="chip" style="--source-color:#E8823A">BleepingComputer</span></div>
+    <h2 class="card-headline">The biggest cybersecurity and cyberattack stories of 2026</h2>
+    <div class="card-meta">Sat, 02 Jan 2027 10:11:21 -0500 · <a href="https://www.bleepingcomputer.com/news/security/the-biggest-cybersecurity-and-cyberattack-stories-of-2026/" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">2026 marked a transformation in cybersecurity, with the emergence of autonomous AI-powered cyberattacks, widespread software supply-chain attacks, data breaches, and an unprecedented increase in discovered security vulnerabilities. This article covers 15 of what BleepingComputer believes are the most impactful cyberse…</p>
+  </div>
+
+  <div class="card src-bc" style="--source-color:#E8823A">
+    <div class="chips"><span class="chip" style="--source-color:#E8823A">BleepingComputer</span></div>
+    <h2 class="card-headline">NSA confirms weaknesses in ECC, DSA, and Diffie-Hellman cryptography</h2>
+    <div class="card-meta">Wed, 30 Dec 2026 17:47:28 -0500 · <a href="https://www.bleepingcomputer.com/news/security/nsa-confirms-weaknesses-in-ecc-dsa-and-diffie-hellman-cryptography/" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">The US government is warning that mathematical discoveries made by AI labs put some widely used encryption algorithms at risk, including elliptic curve cryptography that helps secure web traffic, software, and remote logins. [...]</p>
+  </div>
+
+  <div class="card src-bc" style="--source-color:#E8823A">
+    <div class="chips"><span class="chip" style="--source-color:#E8823A">BleepingComputer</span></div>
+    <h2 class="card-headline">26-year-old Linux glibc flaw gives hackers root on most distros</h2>
+    <div class="card-meta">Wed, 30 Dec 2026 07:51:52 -0500 · <a href="https://www.bleepingcomputer.com/news/linux/26-year-old-linux-glibc-flaw-gives-hackers-root-on-most-distros/" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">A 26-year-old local privilege escalation flaw in the GNU C Library (glibc) allows unprivileged local attackers to gain root on default installations of major Linux distributions. [...]</p>
+  </div>
+
+  <div class="card src-dr" style="--source-color:#A78BFA">
+    <div class="chips"><span class="chip" style="--source-color:#A78BFA">Dark Reading</span></div>
+    <h2 class="card-headline">Carnegie Mellon, Duke Face AI-Assisted Cyberattacks</h2>
+    <div class="card-meta">Wed, 23 Dec 2026 20:00:16 GMT · <a href="https://www.darkreading.com/cyberattacks-data-breaches/carnegie-mellon-duke-ai-assisted-cyberattacks" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">The campaigns prompted significant cyber defense overhauls for both institutions when it comes to their default security postures, signifying broader higher-ed changes to come.</p>
+  </div>
+
+  <div class="card src-dr" style="--source-color:#A78BFA">
+    <div class="chips"><span class="chip" style="--source-color:#A78BFA">Dark Reading</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">Healthcare Gets New AI-Focused Playbooks</h2>
+    <div class="card-meta">Wed, 23 Dec 2026 18:49:38 GMT · <a href="https://www.darkreading.com/cybersecurity-operations/healthcare-new-ai-playbooks" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">Two new playbooks from the Coalition for Health AI aim to help healthcare organizations defend against AI attacks and strengthen security operations.</p>
+  </div>
+
+  <div class="card src-dr" style="--source-color:#A78BFA">
+    <div class="chips"><span class="chip" style="--source-color:#A78BFA">Dark Reading</span></div>
+    <h2 class="card-headline">'SyncPress' Campaign Kicks Off WordPress Attackapalooza</h2>
+    <div class="card-meta">Wed, 23 Dec 2026 17:05:31 GMT · <a href="https://www.darkreading.com/application-security/syncpress-campaign-wordpress-attackapalooza" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">A single campaign combines credential-stealing malware, ClickFix attacks, and payment skimming to profit off compromised WordPress admins, visitors, and shoppers.</p>
+  </div>
+
+  <div class="card src-sans" style="--source-color:#A3E635">
+    <div class="chips"><span class="chip" style="--source-color:#A3E635">SANS ISC</span></div>
+    <h2 class="card-headline">Scan or Attack? 51 ToolShell Requests Hit My Honeypot [Guest Diary], (Tue, Dec 29th)</h2>
+    <div class="card-meta">Tue, 29 Dec 2026 11:22:43 GMT · <a href="https://isc.sans.edu/diary/rss/33658" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">[This is a Guest Diary by Trevor Baumann, an ISC intern as part of the SANS.edu BACS program]</p>
+  </div>
+
+  <div class="card src-reg" style="--source-color:#F87171">
+    <div class="chips"><span class="chip" style="--source-color:#F87171">The Register</span></div>
+    <h2 class="card-headline">As AI cranks up datacenter voltage, solid-state transformers take the strain</h2>
+    <div class="card-meta">Sat, 02 Jan 2027 10:15:00 +0000 · <a href="https://www.theregister.com/on-prem/2027/01/02/as-ai-cranks-up-datacenter-voltage-solid-state-transformers-take-the-strain/5317741" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">Megawatt GPU racks need more than a bigger plug so engineers are rethinking how to feed them</p>
+  </div>
+
+  <div class="card src-reg" style="--source-color:#F87171">
+    <div class="chips"><span class="chip" style="--source-color:#F87171">The Register</span></div>
+    <h2 class="card-headline">Linux Mint and Deepin both turn 27 amid distro release flurry</h2>
+    <div class="card-meta">Fri, 01 Jan 2027 03:55:00 +0000 · <a href="https://www.theregister.com/os-platforms/2027/01/01/linux-mint-and-deepin-both-turn-27-amid-distro-release-flurry/5318731" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">Plus other end-of-year releases from EndeavourOS, Kali Linux, Salix, Zorin OS, and more</p>
+  </div>
+
+  <div class="card src-hn" style="--source-color:#00B4D8">
+    <div class="chips"><span class="chip" style="--source-color:#00B4D8">Hacker News</span></div>
+    <h2 class="card-headline">TRELLIS.3</h2>
+    <div class="card-meta">870 pts · 275 comments · <a href="https://news.ycombinator.com/item?id=51148915" target="_blank" rel="noopener noreferrer">HN discussion</a> · <a href="https://microsoft.github.io/TRELLIS.3/" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">—</p>
+  </div>
+
+  <div class="card src-hn" style="--source-color:#00B4D8">
+    <div class="chips"><span class="chip" style="--source-color:#00B4D8">Hacker News</span></div>
+    <h2 class="card-headline">Stewart Brand has died</h2>
+    <div class="card-meta">812 pts · 150 comments · <a href="https://news.ycombinator.com/item?id=51155532" target="_blank" rel="noopener noreferrer">HN discussion</a> · <a href="https://www.nytimes.com/2027/01/01/us/stewart-brand-dead.html" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">—</p>
+  </div>
+
+  <div class="card src-hn" style="--source-color:#00B4D8">
+    <div class="chips"><span class="chip" style="--source-color:#00B4D8">Hacker News</span></div>
+    <h2 class="card-headline">Ask HN: What tools are you using to avoid AI lock in?</h2>
+    <div class="card-meta">698 pts · 619 comments · <a href="https://news.ycombinator.com/item?id=51147014" target="_blank" rel="noopener noreferrer">HN discussion</a> · <a href="https://news.ycombinator.com/item?id=51147014" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">—</p>
+  </div>
+
+  <div class="card src-aws" style="--source-color:#4ADE80">
+    <div class="chips"><span class="chip" style="--source-color:#4ADE80">AWS</span></div>
+    <h2 class="card-headline">AWS is making a higher standard of security possible</h2>
+    <div class="card-meta">Tue, 01 Dec 2026 16:32:44 +0000 · <a href="https://aws.amazon.com/blogs/aws/aws-is-making-a-higher-standard-of-security-possible/" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">At AWS re:Invent, AWS expanded AWS Continuum with new capabilities for software supply chain, threats, and agents, launched AWS Assurance, and added AWS WAF and Certificate Manager features, helping security teams use AI to set a higher standard of security.</p>
+  </div>
+
+  <div class="card src-aws" style="--source-color:#4ADE80">
+    <div class="chips"><span class="chip" style="--source-color:#4ADE80">AWS</span></div>
+    <h2 class="card-headline">AWS builds new paths from idea to app for developers</h2>
+    <div class="card-meta">Tue, 01 Dec 2026 03:30:48 +0000 · <a href="https://aws.amazon.com/blogs/aws/aws-builds-new-paths-from-idea-to-app-for-developers/" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">AWS makes it easier for developers and their coding agents to go from idea to app, with the new AWS Amplify for modern web app deployment, shared Kiro Crew for teams, AWS Emulator, Lambda Web Functions, and more.</p>
+  </div>
+
+  <div class="card src-aws" style="--source-color:#4ADE80">
+    <div class="chips"><span class="chip" style="--source-color:#4ADE80">AWS</span></div>
+    <h2 class="card-headline">AWS Weekly Roundup: Local Zone in Bogotá, 30-minute Lambda timeout, and more (November 24, 2026)</h2>
+    <div class="card-meta">Tue, 24 Nov 2026 15:39:59 +0000 · <a href="https://aws.amazon.com/blogs/aws/aws-weekly-roundup-local-zone-in-bogota-30-minute-lambda-timeout-and-more-november-24-2026/" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">Some limits shape architecture more than any feature does. AWS Lambda launched in 2014 with a 60-second timeout, moved to 5 minutes in 2015 and to 15 minutes in 2018, and then stayed there for eight years. Last week the limit doubled, and in the same week Lambda learned to run on GPUs and gave […]</p>
+  </div>
+
+  <div class="card src-aws" style="--source-color:#4ADE80">
+    <div class="chips"><span class="chip" style="--source-color:#4ADE80">AWS</span></div>
+    <h2 class="card-headline">AWS Lambda now supports GPU instances for Event Functions on Lambda Managed Instances</h2>
+    <div class="card-meta">Wed, 18 Nov 2026 19:39:07 +0000 · <a href="https://aws.amazon.com/blogs/aws/aws-lambda-now-supports-gpu-instances-for-event-functions-on-lambda-managed-instances/" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">AWS Lambda now supports GPU instances (G-series) for Event Functions running on Lambda Managed Instances, enabling serverless GPU workloads like machine learning inference, media processing, and rendering. Lambda handles all infrastructure tasks, including instance lifecycle, driver management, and auto scaling, while…</p>
+  </div>
+
+  <div class="card src-aws" style="--source-color:#4ADE80">
+    <div class="chips"><span class="chip" style="--source-color:#4ADE80">AWS</span></div>
+    <h2 class="card-headline">Four Continents, Four New AWS Heroes: Closing Out 2026</h2>
+    <div class="card-meta">Tue, 17 Nov 2026 17:06:43 +0000 · <a href="https://aws.amazon.com/blogs/aws/four-continents-four-new-aws-heroes-closing-out-2026/" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">As AWS re:Invent is around the corner, we’re proud to recognize a new group of AWS Heroes. Every Hero finds their own way to give back, whether through sharing what they know, bringing people together, or building tools that help others succeed. What they have in common is a genuine commitment to supporting the builde…</p>
+  </div>
+
+  <div class="card src-azure" style="--source-color:#60A5FA">
+    <div class="chips"><span class="chip" style="--source-color:#60A5FA">Azure</span></div>
+    <h2 class="card-headline">Sovereignty you can verify: How Microsoft and Intel® build trust into every layer</h2>
+    <div class="card-meta">Wed, 16 Dec 2026 21:00:00 +0000 · <a href="https://azure.microsoft.com/en-us/blog/sovereignty-you-can-verify-how-microsoft-and-intel-build-trust-into-every-layer/" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">AI has expanded digital sovereignty beyond where data lives. Learn how Microsoft Sovereign Cloud and Intel help organizations apply the right control to every workload and verify that control is working, from silicon to cloud. The post Sovereignty you can verify: How Microsoft and Intel® build trust into every layer a…</p>
+  </div>
+
+  <div class="card src-azure" style="--source-color:#60A5FA">
+    <div class="chips"><span class="chip" style="--source-color:#60A5FA">Azure</span></div>
+    <h2 class="card-headline">The path from AI spend to AI value runs through your infrastructure</h2>
+    <div class="card-meta">Mon, 14 Dec 2026 17:00:00 +0000 · <a href="https://azure.microsoft.com/en-us/blog/the-path-from-ai-spend-to-ai-value-runs-through-your-infrastructure/" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">At Ignite, Microsoft introduced capabilities across the stack to help organizations manage AI investment. The post The path from AI spend to AI value runs through your infrastructure appeared first on Microsoft Azure Blog .</p>
+  </div>
+
+  <div class="card src-msrc" style="--source-color:#818CF8">
+    <div class="chips"><span class="chip" style="--source-color:#818CF8">MSRC</span></div>
+    <h2 class="card-headline">CVE-2026-119856 Win32k Information Disclosure Vulnerability</h2>
+    <div class="card-meta">Tue, 29 Dec 2026 08:00:00 -0800 · <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119856" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">Updated an acknowledgement. This is an informational change only.</p>
+  </div>
+
+  <div class="card src-msrc" style="--source-color:#818CF8">
+    <div class="chips"><span class="chip" style="--source-color:#818CF8">MSRC</span></div>
+    <h2 class="card-headline">CVE-2026-119872 Windows USB Driver Elevation of Privilege Vulnerability</h2>
+    <div class="card-meta">Tue, 29 Dec 2026 08:00:00 -0800 · <a href="https://msrc.microsoft.com/update-guide/vulnerability/CVE-2026-119872" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">Updated an acknowledgement. This is an informational change only.</p>
+  </div>
+
+  <div class="card src-hipaa" style="--source-color:#F472B6">
+    <div class="chips"><span class="chip" style="--source-color:#F472B6">HIPAA Journal</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">New HIPAA Regulations in 2027</h2>
+    <div class="card-meta">Sat, 02 Jan 2027 06:20:42 +0000 · <a href="https://www.hipaajournal.com/new-hipaa-regulations/" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">New HIPAA regulations have been finalized in 2026 and are coming into effect in 2027, including updates to the HIPAA […] The post New HIPAA Regulations in 2027 appeared first on The HIPAA Journal .</p>
+  </div>
+
+  <div class="card src-hipaa" style="--source-color:#F472B6">
+    <div class="chips"><span class="chip" style="--source-color:#F472B6">HIPAA Journal</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">HIPAA Updates and HIPAA Changes in 2027</h2>
+    <div class="card-meta">Fri, 01 Jan 2027 11:14:03 +0000 · <a href="https://www.hipaajournal.com/hipaa-updates-hipaa-changes/" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">There has been major HIPAA updates and changes in 2026 that come into effect in 2027 that update the HIPAA […] The post HIPAA Updates and HIPAA Changes in 2027 appeared first on The HIPAA Journal .</p>
+  </div>
+
+  <div class="card src-banking" style="--source-color:#CA8A04">
+    <div class="chips"><span class="chip" style="--source-color:#CA8A04">Banking IT</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">Block agrees $964m settlement over Cash App AML failures</h2>
+    <div class="card-meta">Fri, 18 Dec 2026 15:18:00 GMT · <a href="https://www.finextra.com/newsarticle/48917/block-agrees-964m-settlement-over-cash-app-aml-failures?utm_medium=rssfinextra&amp;utm_source=finextrafeed" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">Block has agreed a $964 million settlement with the US Department of Justice over allegations that its Cash App payments service violated the Bank Secrecy Act by willfully failing to maintain an effective anti-money laundering programme.</p>
+  </div>
+
+  <div class="card src-banking" style="--source-color:#CA8A04">
+    <div class="chips"><span class="chip" style="--source-color:#CA8A04">Banking IT</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">Finextra &amp; Volante release the sixth edition of The Payments Modernisation Survey</h2>
+    <div class="card-meta">Fri, 18 Dec 2026 09:00:00 GMT · <a href="https://www.finextra.com/newsarticle/48914/finextra--volante-release-the-sixth-edition-of-the-payments-modernisation-survey?utm_medium=rssfinextra&amp;utm_source=finextrafeed" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">This year’s 'Payments Modernisation Survey 2026’, offering a 2026 snapshot of the banking industry's payments modernisation agenda, is now available to download.</p>
+  </div>
+
+  <div class="card src-banking" style="--source-color:#CA8A04">
+    <div class="chips"><span class="chip" style="--source-color:#CA8A04">Banking IT</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">US Bank completes first stablecoin-enabled fund subscription</h2>
+    <div class="card-meta">Thu, 17 Dec 2026 18:22:00 GMT · <a href="https://www.finextra.com/pressarticle/112003/us-bank-completes-first-stablecoin-enabled-fund-subscription?utm_medium=rssfinextra&amp;utm_source=finextrafeed" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">US Bank today announced it has completed its first live stablecoin-enabled fund subscription for an institutional investor. The transaction demonstrates a new way for investors to use digital assets to access traditional investment products.</p>
+  </div>
+
+  <div class="card src-bankreg" style="--source-color:#D97706">
+    <div class="chips"><span class="chip" style="--source-color:#D97706">Banking Regulation</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">Fintech Regulation: Stock Perps, Quantum Sandbox, AI Agents - FinanceX Magazine</h2>
+    <div class="card-meta">Sat, 02 Jan 2027 04:58:32 GMT · <a href="https://news.google.com/rss/articles/CBMimgFBVV95cUxPZnE0Nm91aEk4eFdoVGJiNmpNeVpwbDgxUDk3eGdlTXRQenI0QTJ3ZGRRZ1c3aDNEVUE1NkxWWnVCYno4SkJ3WnRGNFdNbE9Za3o1UG9xNGV3Nk1YcnVrLS1FdFNwZldEQUpDUHkydmNQZXhwblN5eFota0xmTmxFdjN3ZmZkX2tmdnd3RjFBNktGR2RLbUpQTURB?oc=5" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">Fintech Regulation: Stock Perps, Quantum Sandbox, AI Agents FinanceX Magazine</p>
+  </div>
+
+  <div class="card src-bankreg" style="--source-color:#D97706">
+    <div class="chips"><span class="chip" style="--source-color:#D97706">Banking Regulation</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">5 Banking Regulation Issues To Watch In 2027 - Law360</h2>
+    <div class="card-meta">Fri, 01 Jan 2027 17:00:30 GMT · <a href="https://news.google.com/rss/articles/CBMijAFBVV95cUxOZTRXU3BLTzRaME50VTU4dnBMdVMtRzdnOTVKTkFUaEotZnowMTM0V1R0allSZThJTzJPUlJ0ekNUcmpDS0JBclpmOXk0TjRIUjJMLWl1eTJDSExfMlFGRnRMVHdtWUJDM21CSmM0Qi1IY1FEV0QxWkNaRHRjbGthd3pPbVladXRKZzJVWNIBVkFVX3lxTE5Yd05IaHlKdE5MMUxqdFE0d2pjbWFaSTZwdTdzdmtYY05lS1gtNTdJMmJkdFFkNjcwb2tiVjRwVVVhaDNjTWtrcXRxMURKUVhsdzJ6cl9n?oc=5" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">5 Banking Regulation Issues To Watch In 2027 Law360</p>
+  </div>
+
+  <div class="card src-ai" style="--source-color:#D946EF">
+    <div class="chips"><span class="chip" style="--source-color:#D946EF">AI</span></div>
+    <h2 class="card-headline">How to regain control of your feed if you’re sticking with social media</h2>
+    <div class="card-meta">Fri, 01 Jan 2027 18:00:00 +0000 · <a href="https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">Quitting social media is easier said than done. But, if you're tired of your feeds and aren't ready to give up social media altogether, you can take steps to reclaim your feed and make it work for you again.</p>
+  </div>
+
+  <div class="card src-ai" style="--source-color:#D946EF">
+    <div class="chips"><span class="chip" style="--source-color:#D946EF">AI</span></div>
+    <h2 class="card-headline">AI is coming up with math that even experts find strange</h2>
+    <div class="card-meta">Thu, 31 Dec 2026 19:27:58 +0000 · <a href="https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">AI may be coming up with ideas of its own now, including a strange new kind of math.</p>
+  </div>
+
+  <div class="card src-ai" style="--source-color:#D946EF">
+    <div class="chips"><span class="chip" style="--source-color:#D946EF">AI</span></div>
+    <h2 class="card-headline">The AI graveyard: a running list of projects and startups that didn’t make it</h2>
+    <div class="card-meta">Thu, 31 Dec 2026 18:30:00 +0000 · <a href="https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">From Apple's repeatedly delayed Siri AI to OpenAI's messy &quot;super app&quot; launch, here's a look at the AI projects that shut down or missed expectations.</p>
+  </div>
+
+  <div class="card src-pr" style="--source-color:#38BDF8">
+    <div class="chips"><span class="chip" style="--source-color:#38BDF8">Puerto Rico</span><span class="chip radar">⚡ On Your Radar</span></div>
+    <h2 class="card-headline">Court lets Puerto Rico governor fire firm that runs the island's troubled power grid - NPR</h2>
+    <div class="card-meta">Thu, 26 Nov 2026 08:00:00 GMT · <a href="https://news.google.com/rss/articles/CBMiwwFBVV95cUxNZHJ2RW9rRkZUSGtpa3gtVjV0dU1DT2U5Z0xCaGplOTlTdlRDY0t1NzQ3dVUxb0w5am8wUG5WTTZqSkhpLV9WQ2tqZjVYS3R6OVdDWS0tbWZXdUdmMUJjd0k3cmtqc3FQUjdFSWpaOFU0ZklMaE9xOEdHZk1uVkRtN1VkUndfY3YyT2U0TUxPMU5Ubm9rdUNFYWx4U18zTEVqZlBKbTBOaV9adGUxRE1jdDJwU3hLVFZPUnQzTW1ZZDY1ams?oc=5" target="_blank" rel="noopener noreferrer">→ Read more</a></div>
+    <p class="card-summary">Court lets Puerto Rico governor fire firm that runs the island's troubled power grid NPR</p>
+  </div>
+
+  <div class="cloud-subhead">Service Health · US Regions</div>
+  <div class="status-ok">✓ All monitored US regions operating normally</div>
+
+  <div class="footer">
+    Morning Briefing · Generated by GitHub Actions · Sources: AWS Status · Azure Status · CISA KEV · Fortinet · BleepingComputer · Dark Reading · SANS ISC · The Register · Hacker News · AWS · Azure · MSRC · HIPAA Journal · Banking IT · Banking Regulation · AI · Puerto Rico
+  </div>
+
+</div>
+</body>
+</html>
