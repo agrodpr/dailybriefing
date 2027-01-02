@@ -161,7 +161,61 @@ function parseStatusFeed(xml, regions = []) {
   });
 }
 
-async function collectCandidates(sources) {
+// ---------------------------------------------------------------------------
+// Cross-day de-duplication
+//
+// Slow feeds (the AWS/Azure blogs, Fortinet PSIRT) keep the same items at the
+// top of their feed for weeks, so taking each feed's top-N every morning
+// re-published the same story day after day. Measured over the 21 briefings to
+// 2027-01-01: 287 of 679 story slots (42%) were repeats, with two AWS blog
+// posts running 21 days straight. The fix is to read the URLs already
+// published in the previous `dedupe_days` briefings and skip them, so a quiet
+// feed digs deeper into its backlog instead of repeating itself.
+//
+// Deliberately derived from the published HTML rather than from a state file:
+// nothing new to keep in sync, self-healing if a briefing is regenerated, and
+// it works retroactively over briefings written before this existed.
+export function normalizeUrl(u = "") {
+  try {
+    const url = new URL(String(u));
+    url.hash = "";
+    url.protocol = "https:";
+    url.hostname = url.hostname.toLowerCase().replace(/^www\./, "");
+    // Drop campaign/tracking params, so the same story arriving with different
+    // attribution is still recognised as the same story.
+    for (const k of [...url.searchParams.keys()]) {
+      if (/^(utm_|ref$|ref_|source$|fbclid$|gclid$|mc_cid$|mc_eid$)/i.test(k)) url.searchParams.delete(k);
+    }
+    url.pathname = url.pathname.replace(/\/+$/, "") || "/";
+    return url.toString();
+  } catch {
+    return String(u).trim();
+  }
+}
+
+// URLs published in the `days` briefings before `currentIso`. The current
+// date's own file is never read, so regenerating a date re-picks freely.
+export async function loadRecentUrls(currentIso, days) {
+  const seen = new Set();
+  if (!(days > 0)) return seen;
+  const start = Date.parse(`${currentIso}T00:00:00Z`);
+  if (Number.isNaN(start)) return seen;
+  for (let back = 1; back <= days; back++) {
+    const iso = new Date(start - back * 86400000).toISOString().slice(0, 10);
+    let html;
+    try {
+      html = await readFile(join(BRIEFINGS, `${iso}.html`), "utf8");
+    } catch {
+      continue; // no briefing that day - normal for gaps and for the backfill
+    }
+    for (const m of html.matchAll(/<a\s+href="(https?:\/\/[^"]+)"/gi)) {
+      seen.add(normalizeUrl(decodeEntities(m[1])));
+    }
+  }
+  return seen;
+}
+
+async function collectCandidates(sources, seen = new Set()) {
   const candidates = [];
   await Promise.all(
     sources
@@ -181,8 +235,17 @@ async function collectCandidates(sources) {
           }
         }
         if (s.type === "hn-api") items.sort((a, b) => (b.points || 0) - (a.points || 0));
-        const picked = items.slice(0, s.target);
-        console.log(`  ✓ ${s.name}: ${picked.length}/${items.length}`);
+        // Service-health items are exempt: an incident that is still open is
+        // still news this morning, so repeating it is correct.
+        const fresh = s.type === "status-rss" ? items : items.filter((it) => !seen.has(normalizeUrl(it.url)));
+        const repeats = items.length - fresh.length;
+        // Slicing AFTER the filter is the whole point - a feed whose top items
+        // all ran already now contributes its next-newest instead of nothing.
+        const picked = fresh.slice(0, s.target);
+        console.log(
+          `  ✓ ${s.name}: ${picked.length}/${items.length}` +
+            (repeats ? ` (skipped ${repeats} already published)` : "")
+        );
         for (const it of picked) {
           candidates.push({
             sourceKey: s.key,
@@ -199,7 +262,24 @@ async function collectCandidates(sources) {
         }
       })
   );
-  return candidates;
+
+  // Feeds resolve concurrently, so `candidates` arrives in whatever order the
+  // network settled in. Sort by the source's position in sources.json to make
+  // a run reproducible, and so the within-run dedupe below keeps a predictable
+  // winner rather than whichever feed happened to answer first.
+  const rank = new Map(sources.map((s, i) => [s.key, i]));
+  candidates.sort((a, b) => (rank.get(a.sourceKey) ?? 99) - (rank.get(b.sourceKey) ?? 99));
+
+  // Within-run dedupe: two feeds covering one story (The Register and
+  // BleepingComputer on the same CVE) would otherwise each get a card.
+  const runSeen = new Set();
+  return candidates.filter((c) => {
+    if (c.isStatus) return true;
+    const k = normalizeUrl(c.url);
+    if (runSeen.has(k)) return false;
+    runSeen.add(k);
+    return true;
+  });
 }
 
 // ---------------------------------------------------------------------------
@@ -424,8 +504,12 @@ async function main() {
   const cfg = JSON.parse(await readFile(sourcesFile, "utf8"));
   const sources = cfg.sources || [];
 
+  const dedupeDays = cfg.briefing?.dedupe_days ?? 14;
+  const seen = await loadRecentUrls(date.iso, dedupeDays);
+  console.log(`De-dupe window: ${dedupeDays} days, ${seen.size} URLs already published`);
+
   console.log("Fetching feeds...");
-  const candidates = await collectCandidates(sources);
+  const candidates = await collectCandidates(sources, seen);
   if (candidates.length === 0) {
     console.error("No candidate stories fetched — aborting without writing (would produce an empty briefing).");
     process.exit(1);

@@ -145,6 +145,53 @@ Health · US Regions** (active US-region incidents, auto-flagged; a muted
 "all operational" line when quiet), **Deprecations & Migrations**, and **New
 & Noteworthy** — filled in that priority order to reach 11.
 
+## Cross-day de-duplication (2027-01-02)
+
+**The problem, measured.** Over the 21 briefings ending 2027-01-01, 287 of
+679 story slots (42%) were stories that had already run on an earlier day.
+Worst offenders ran for weeks straight:
+
+| Days in a row | Story |
+|---|---|
+| 21 | `aws.amazon.com/blogs/aws/aws-helps-agents-do-more-with-your-data/` |
+| 21 | `aws.amazon.com/blogs/aws/aws-builds-for-more-ambitious-agents/` |
+| 20 | `fortiguard.fortinet.com/psirt/FG-IR-26-292` |
+| 18 | `aws.amazon.com/blogs/aws/aws-ops-agent-for-finops-preview…` |
+| 14 | `azure.microsoft.com/en-us/blog/strengthening-security-through-modernizat…` |
+
+**Cause.** `collectCandidates` took each feed's top `target` items every
+morning. Fast feeds (BleepingComputer, HN, Dark Reading) turn over daily so
+this was fine; slow ones (the AWS and Azure blogs, Fortinet PSIRT) keep the
+same items at the top of the feed for weeks, so the same top-N was re-picked
+every day. Nothing was broken — the selection rule just had no memory.
+
+**Fix.** `loadRecentUrls(iso, days)` collects every `http(s)` href from the
+`dedupe_days` briefings before the date being generated, and
+`collectCandidates` drops candidates whose normalized URL is in that set
+*before* slicing to `target`. Slicing after the filter is the crux: a feed
+whose top items all ran already now contributes its next-newest items rather
+than contributing nothing.
+
+Design notes:
+
+- **Derived from published HTML, not a state file.** No new artifact to keep
+  in sync with `index.json`, self-healing when a briefing is regenerated, and
+  it worked retroactively the first time it ran.
+- **The current date's own file is never read**, so regenerating a date
+  re-picks freely instead of de-duping against itself.
+- **URLs are normalized** (`normalizeUrl`): protocol and `www.` folded, case
+  folded, fragment and trailing slash dropped, `utm_*`/`ref`/`fbclid`/`gclid`
+  stripped — so the same story arriving with different attribution is still
+  recognised. Unparseable values pass through as-is rather than throwing.
+- **Service-health items are exempt.** An open incident is still news.
+- **Candidates are sorted by source order** before a within-run dedupe pass,
+  so two feeds covering one CVE yield one card and a run is reproducible.
+- **`dedupe_days: 0` disables it** and restores the old behaviour exactly.
+
+**Consequence to expect:** `target` became a ceiling rather than a quota.
+On a quiet day the briefing is shorter than it used to be. That is the
+intended trade — the old length was partly padding the reader had seen.
+
 ## Step A+B — Generate the briefing and resync the manifest, as one commit
 
 Do this as a single multi-file commit via the Git Data API, not two

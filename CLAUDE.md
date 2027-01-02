@@ -41,6 +41,18 @@ it, or the two will race to write the same file.
   spend, nothing that can rate-limit or refuse. If you ever reintroduce
   an LLM step, it must be optional enrichment that degrades to feed text
   — never something that can block the deploy.
+- **Stories are de-duplicated across days.** `dedupe_days` in
+  `briefings/sources.json` (default 14) makes the generator skip any URL
+  already published in that many previous briefings, reading them straight
+  from the published HTML rather than a state file. Slow feeds (AWS/Azure
+  blogs, Fortinet PSIRT) otherwise keep the same items at the top for weeks:
+  before this, 287 of 679 story slots over 21 days (42%) were repeats, two
+  AWS posts running 21 days straight. The filter runs *before* the per-source
+  `target` slice, so a quiet feed digs deeper instead of going empty.
+  Service-health items are exempt — an incident that is still open is still
+  news. A source's `target` is therefore a ceiling, not a quota: a feed that
+  published nothing new contributes fewer cards rather than padding with
+  repeats.
 - **Manifest resync is additive on purpose.** Existing `index.json`
   entries are preserved as-is and only missing dates are appended.
   Briefings from before 2026-07 use different markup, so re-deriving
